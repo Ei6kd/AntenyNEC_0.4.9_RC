@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Szybki test przed wydaniem: bledy naprawione w 0.4, nowosci 0.4.1 - 0.4.9_RC i przyklady z wynikami wzorcowymi.
+"""Szybki test przed wydaniem: bledy naprawione w 0.4, nowosci 0.4.1 - 0.4.9_RC2 i przyklady z wynikami wzorcowymi.
 
 Wartosci 4NEC2 pochodza z silnika nec2dxs dostarczanego z 4nec2, nie z tego programu.
 Uruchomienie: testuj.bat
@@ -1187,8 +1187,8 @@ class OknoWiarygodnosc(unittest.TestCase):
         for x in ("WYNIK NIEKOMPLETNY", "OCENA WYNIKU", "KONTROLA OBLICZEŃ", "SHA-256", "PyNEC 2."):
             self.assertIn(x, t)
         self.assertTrue(o.anteny[0].nazwa.startswith("[niepełny] "))
-        self.assertIn(";tak;AntenyNEC 0.4.9_RC;", o._csv_swr()[1])
-        self.assertIn(";tak;AntenyNEC 0.4.9_RC;", o._csv_prady()[1])
+        self.assertIn(";tak;AntenyNEC 0.4.9_RC2;", o._csv_swr()[1])
+        self.assertIn(";tak;AntenyNEC 0.4.9_RC2;", o._csv_prady()[1])
         self.assertEqual(o._csv_swr()[0].count(";"), o._csv_swr()[1].count(";"))
         self.assertEqual(o._csv_prady()[0].count(";"), o._csv_prady()[1].count(";"))
         import hashlib
@@ -1296,6 +1296,28 @@ class WersjaTestowa(unittest.TestCase):
                 self.assertIn("30.04.2027", t, n)
                 self.assertIn(waznosc.ADRES_ZGLOSZEN, t, n)
 
+    def test_pierwsze_uruchomienie(self):
+        """0.4.9_RC2: przyklady pod reka, okno miesci sie na malym ekranie, wersje bibliotek maja gorna granice."""
+        o = self.G.Okno([])
+        o.withdraw()
+        try:
+            self.assertEqual(os.path.normcase(o._folder_anten()), os.path.normcase(PRZ))
+            o.folder = TU
+            self.assertEqual(o._folder_anten(), TU)
+        finally:
+            o.zamknij()
+        try:
+            self.G.Okno.winfo_screenwidth, self.G.Okno.winfo_screenheight = lambda s: 1024, lambda s: 768
+            o = self.G.Okno([])
+            o.update()
+            self.assertLessEqual(o.winfo_height() + 61, 768 - 48)        # ramka, menu i pasek zadan
+            o.zamknij()
+        finally:
+            del self.G.Okno.winfo_screenwidth, self.G.Okno.winfo_screenheight
+        with open(os.path.join(os.path.dirname(TU), "requirements.txt")) as fh:
+            w = [x for x in fh.read().split("\n") if x and x[0] != "#"]
+        self.assertTrue(all("==" in x or "<=" in x for x in w), w)
+
     def test_terminy(self):
         for d, n, kon, jest in (((2027, 4, 16), 15, False, False), ((2027, 4, 17), 14, False, True), ((2027, 4, 30), 1, False, True), ((2027, 5, 1), 0, True, True), ((2030, 1, 1), None, True, True)):
             self.dzien(*d)
@@ -1356,7 +1378,7 @@ class WersjaTestowa(unittest.TestCase):
             o.update()
             self.assertIn("Opis żółty", o.t_zgl.get("1.0", "end"))       # podglad odswieza sie sam
             t = o.tresc_zgloszenia(o.t_opis.get("1.0", "end"))
-            for x in ("Opis żółty", "ei6kd@yahoo.ie", "AntenyNEC 0.4.9_RC", "GP_5-8_4nec2_symbole.nec", "RuntimeError", "Zły wpis", "wynik NEC2", "PyNEC 2."):
+            for x in ("Opis żółty", "ei6kd@yahoo.ie", "AntenyNEC 0.4.9_RC2", "GP_5-8_4nec2_symbole.nec", "RuntimeError", "Zły wpis", "wynik NEC2", "PyNEC 2."):
                 self.assertIn(x, t)
             for x in (dom, dom.replace("\\", "/"), os.path.basename(dom)):         # bez folderow i nazwy uzytkownika
                 self.assertNotIn(x.lower(), t.lower().replace(waznosc.ADRES_ZGLOSZEN, ""))      # adres autora moze zawierac te sama nazwe
@@ -1742,6 +1764,8 @@ class Prady(unittest.TestCase):
             for p in o._pr_pkt:
                 self.assertAlmostEqual(abs(p[8]), m * abs(q["I"][p[4]]), 9)
                 self.assertAlmostEqual(abs(p[9]), m * abs(q["U"][p[4]]), 9)
+            o.v_prt.set(True)               # na malym ekranie tabela jest domyslnie ukryta i nieodswiezana
+            o.rysuj()
             t = o.tab_pr
             w = [i for g in t.get_children() for i in t.get_children(g)]
             self.assertEqual(sorted(map(int, w)), list(range(len(q["I"]))))

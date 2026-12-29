@@ -4,7 +4,7 @@ Darmowy program dla Windows do liczenia i porównywania anten, po polsku. Otwier
 
 *[English summary below](#english)*
 
-> **Wersja testowa 0.4.9_RC.** Liczy anteny do **30.04.2027**, potem trzeba pobrać nowszą. Wersja oficjalna będzie darmowa i bez daty końca.
+> **Wersja testowa 0.4.9_RC2.** Liczy anteny do **30.04.2027**, potem trzeba pobrać nowszą. Wersja oficjalna będzie darmowa i bez daty końca.
 > Wyniki porównano z innymi programami, ale **nie z pomiarem prawdziwej anteny**.
 
 ## Co potrafi
@@ -30,10 +30,12 @@ Darmowy program dla Windows do liczenia i porównywania anten, po polsku. Otwier
 
 Potrzebny jest Windows 10 lub 11 (64 bity), internet i ok. 0,5 GB na dysku. Uprawnienia administratora nie są potrzebne.
 
-1. Wejdź w [Releases](../../releases) i pobierz `AntenyNEC_0.4.9_RC.zip`. Nie wybieraj „Source code”.
-2. Rozpakuj cały ZIP do zwykłego folderu.
-3. Uruchom `uruchom.bat`. Windows może zapytać, czy otworzyć plik z internetu.
+1. Wejdź w [Releases](../../releases) i rozwiń listę **Assets** (jest zwinięta). Pobierz `AntenyNEC_0.4.9_RC2.zip`, a nie „Source code”.
+2. Kliknij ZIP prawym przyciskiem i wybierz „Wyodrębnij wszystkie…”. Program nie działa ze środka ZIP-a.
+3. Uruchom `uruchom.bat`. Windows może pokazywać go jako „uruchom”. Przy pytaniu o nieznanego wydawcę wybierz „Uruchom”, bo program nie ma płatnego podpisu cyfrowego.
 4. Za pierwszym razem program pokaże listę składników i **poprosi o zgodę na instalację**. Są to biblioteki z pypi.org oraz Python z python.org, jeśli go brakuje. Bez zgody nic się nie zainstaluje, ale program się nie uruchomi.
+
+Instalację sprawdzono na czystym Windows 11 bez Pythona, na zwykłym koncie bez uprawnień administratora.
 
 Przykładowe anteny są w folderze `przyklady`. Pełną pomoc otwiera klawisz **F1**.
 
@@ -80,6 +82,6 @@ AntenyNEC is a free Windows program for modeling and comparing antennas. The int
 
 This is a release candidate: it stops calculating after **30 April 2027**. The final version will be free with no end date. Results have been compared with other programs, not with a measured antenna.
 
-**Install:** download the ZIP from [Releases](../../releases), extract it and run `uruchom.bat`. On first run it asks for consent before installing Python and the required libraries.
+**Install:** open [Releases](../../releases), expand **Assets**, download `AntenyNEC_0.4.9_RC2.zip`, extract it and run `uruchom.bat`. On first run it asks for consent before installing Python and the required libraries.
 
 **Feedback:** ei6kd@yahoo.ie. **License:** GNU GPL 3, no warranty.

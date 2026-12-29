@@ -1,4 +1,4 @@
-﻿AntenyNEC 0.4.9_RC - WERSJA TESTOWA, LICZY DO 30.04.2027
+﻿AntenyNEC 0.4.9_RC2 - WERSJA TESTOWA, LICZY DO 30.04.2027
 =======================================================
 
 To wersja do sprawdzenia przez użytkowników. Po 30.04.2027 przestaje liczyć anteny i trzeba pobrać nową.
@@ -15,6 +15,14 @@ charakterystyki na jednym wykresie (do 8 anten).
   EZNEC            .ez
 
 PEŁNA POMOC jest w pliku pomoc.txt i w programie (menu Pomoc, F1).
+
+CO NOWEGO W 0.4.9_RC2
+  - Instalację sprawdzono na czystym Windows 11 bez Pythona, na koncie bez uprawnień administratora.
+  - Biblioteki mają górną granicę wersji, żeby każdy tester dostał wersje sprawdzone z programem.
+  - Pierwsze uruchomienie: od razu widać komunikat, zamiast pustego czarnego okna.
+  - "Dodaj pliki..." otwiera się w folderze z przykładami, dopóki nie wybierzesz innego.
+  - Mały ekran: dół okna nie chowa się pod paskiem zadań, a tytuły wykresów nie nachodzą na siebie.
+  - Wyniki obliczeń bez zmian.
 
 CO NOWEGO W 0.4.9_RC
   - Data ważności: 30.04.2027, widoczna w tytule okna, z przypomnieniem przez ostatnie 14 dni.
@@ -267,8 +275,10 @@ CO NOWEGO W 0.2
   - Pomoc: "Co oznaczają ustawienia i wykresy".
 
 JAK URUCHOMIĆ (Windows 10/11, 64 bity)
-  1. Rozpakuj cały ZIP do zwykłego folderu (nie uruchamiaj ze środka ZIP-a).
-  2. Kliknij dwa razy uruchom.bat.
+  1. Rozpakuj cały ZIP do zwykłego folderu (nie uruchamiaj ze środka ZIP-a). Prawy przycisk myszy na pliku ZIP,
+     potem "Wyodrębnij wszystkie...".
+  2. Kliknij dwa razy uruchom.bat. Windows może pokazywać go jako "uruchom", z ikoną kół zębatych.
+     Przy pytaniu o nieznanego wydawcę wybierz "Uruchom". Program nie ma płatnego podpisu cyfrowego.
   3. WAŻNE: za pierwszym razem MUSISZ ZEZWOLIĆ NA INSTALACJĘ. Pojawi się okno "zgoda na instalację" z listą
      składników. Przeczytaj ją, zaznacz "Zgadzam się..." i naciśnij "Zainstaluj".
      Bez zgody nic się nie zainstaluje, ale program się nie uruchomi.
@@ -276,7 +286,7 @@ JAK URUCHOMIĆ (Windows 10/11, 64 bity)
 
   Co się instaluje: Python 3.13 z python.org (tylko gdy nie masz odpowiedniego, 64-bitowego 3.11-3.14)
   i biblioteki z pypi.org. Potrzebny jest internet i ok. 0,5 GB na dysku, bez uprawnień administratora.
-  Windows może też sam zapytać, czy uruchomić plik z internetu.
+  Gdy Windows lub antywirus blokuje pliki: zob. pomoc.txt, rozdział o instalacji.
 
 JAK USUNĄĆ
   Skasuj folder programu i folder %LOCALAPPDATA%\AntenyNEC. Python, jeśli zainstalował go ten program i nie jest

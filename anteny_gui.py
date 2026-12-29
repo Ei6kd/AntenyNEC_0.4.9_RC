@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AntenyNEC 0.4.9_RC - porownywarka charakterystyk anten z plikow MMANA-GAL, NEC/4nec2 i EZNEC.
+"""AntenyNEC 0.4.9_RC2 - porownywarka charakterystyk anten z plikow MMANA-GAL, NEC/4nec2 i EZNEC.
 
 Copyright (C) 2026 Robert Goryl EI6KD
 Licencja: GNU GPL w wersji 3, bez gwarancji. Warunki: LICENCJA.txt i LICENSE.txt.
@@ -13,7 +13,7 @@ import tkinter as tk
 from concurrent.futures.process import BrokenProcessPool
 from tkinter import filedialog, messagebox, ttk
 
-WERSJA = "0.4.9_RC"
+WERSJA = "0.4.9_RC2"
 WYDANIE = "wersja testowa dla użytkowników"
 AUTO, KOL_POM = "automatycznie", ["#111111", "#8c8c8c", "#8b0000", "#1f3a5f"]
 PR_WID, PR_KRZ = ["Rysunek anteny", "Wykres wzdłuż przewodu"], ["prąd", "napięcie", "prąd i napięcie"]
@@ -148,7 +148,7 @@ class Okno(Narzedzia, Zgloszenie, tk.Tk):
         self.title(self.PROGRAM + (f" – wersja testowa, działa do {waznosc.data()}" if waznosc.WAZNA_DO else ""))
         self._zgl_start()
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
-        self.geometry(f"{min(1400, sw - 40)}x{min(880, sh - 90)}+10+10")
+        self.geometry(f"{min(1400, sw - 40)}x{min(880, sh - 120)}+10+10")
         self.minsize(1000, 640)
         self.anteny, self.zadania, self.pula, self.folder = [], {}, None, os.path.expanduser("~")
         self.kolejka, self._blad, self._po_char = [], None, None
@@ -709,9 +709,14 @@ class Okno(Narzedzia, Zgloszenie, tk.Tk):
                 return "break"
 
     # ----------------------------------------------------------------- pliki
+    def _folder_anten(self):
+        """Dopoki nic nie otwarto, okno wyboru pokazuje przyklady dolaczone do programu."""
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "przyklady")
+        return p if self.folder == os.path.expanduser("~") and os.path.isdir(p) else self.folder
+
     def dodaj(self, pliki=None):
         if pliki is None:
-            pliki = filedialog.askopenfilenames(parent=self, title="Wybierz pliki anten", initialdir=self.folder, filetypes=[
+            pliki = filedialog.askopenfilenames(parent=self, title="Wybierz pliki anten", initialdir=self._folder_anten(), filetypes=[
                 ("Pliki anten", "*.maa *.MAA *.nec *.NEC *.inp *.ez *.EZ *.s1p *.s2p"), ("MMANA-GAL", "*.maa"), ("NEC / 4nec2", "*.nec *.inp"),
                 ("EZNEC", "*.ez"), ("Pomiar z analizatora", "*.s1p *.s2p"), ("Wszystkie pliki", "*.*")])
         bledy, dod = [], 0
@@ -2038,8 +2043,9 @@ class Okno(Narzedzia, Zgloszenie, tk.Tk):
         self._opisz_kursor(ax[1], "pion")
         auto = self.v_auto.get()
         az, el = self.v_azs.get(), self.v_els.get()
-        ax[0].set_title(f"POZIOM (widok z góry) [{self.v_jedn.get()}]\n" + ("na kącie maksimum każdej anteny" if auto else f"na kącie wzniesienia {kat(el)}°"), fontsize=11, color=TEKST)
-        ax[1].set_title(f"PION (widok z boku) [{self.v_jedn.get()}]\n" + ("w azymucie maksimum każdej anteny" if auto else f"prawo: azymut {kat(az)}°, lewo: {kat((az + 180) % 360)}°"), fontsize=11, color=TEKST)
+        cz = min(11, max(7, self.karty.winfo_width() / 75))         # waska karta: mniejsze tytuly, zeby na siebie nie zachodzily
+        ax[0].set_title(f"POZIOM (widok z góry) [{self.v_jedn.get()}]\n" + ("na kącie maksimum każdej anteny" if auto else f"na kącie wzniesienia {kat(el)}°"), fontsize=cz, color=TEKST)
+        ax[1].set_title(f"PION (widok z boku) [{self.v_jedn.get()}]\n" + ("w azymucie maksimum każdej anteny" if auto else f"prawo: azymut {kat(az)}°, lewo: {kat((az + 180) % 360)}°"), fontsize=cz, color=TEKST)
         for a, (ph, g), (kt, gp), _, w, gk in C:
             ax[0].plot(np.radians(ph), np.maximum(g, dol), color=a.kolor, lw=1.8, ls=a.ls)
             ax[1].plot(np.radians(kt), np.maximum(gp, dol), color=a.kolor, lw=1.8, ls=a.ls, label=a.nazwa)

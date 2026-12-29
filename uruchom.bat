@@ -11,12 +11,15 @@ if not exist "%VENV%\gotowe.txt" goto instaluj
 "%VENV%\Scripts\python.exe" -c "import tkinter" >nul 2>&1 && goto start
 
 :instaluj
+echo Pierwsze uruchomienie. Za chwile otworzy sie okno z pytaniem o zgode na instalacje.
+echo Na wolniejszym komputerze moze to potrwac do pol minuty.
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0instaluj.ps1"
 if errorlevel 2 exit /b 2
 if errorlevel 1 goto nieudana
 if not exist "%VENV%\gotowe.txt" goto nieudana
 
 :start
+echo Uruchamiam program. Za pierwszym razem moze to potrwac do minuty.
 echo Nie zamykaj tego okna: tu pojawiaja sie komunikaty o bledach.
 "%VENV%\Scripts\python.exe" "%~dp0anteny_gui.py" %*
 if errorlevel 1 goto blad

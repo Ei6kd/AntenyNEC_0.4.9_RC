@@ -40,13 +40,13 @@ Obie części obowiązują jednocześnie. Gdy się wykluczają, pierwszeństwo m
 - [ ] Lista zmian i znane ograniczenia dopisane do `CZYTAJ_TO.txt`
 - [ ] Uzupełnione `podsumowanie_sesji.md`
 
-## 4. Stan wersji 0.4.9_RC
+## 4. Stan wersji 0.4.9_RC2
 
 | Punkt | Stan |
 |---|---|
 | Pomiar prawdziwej anteny | **brak**, odłożony; dokładność nie jest potwierdzona pomiarem |
-| Instalacja na komputerze bez Pythona | niesprawdzona |
-| Testy regresji | 134 z 134 |
+| Instalacja na komputerze bez Pythona | działa na czystym Windows 11 (maszyna wirtualna, zwykłe konto); Windows 10 i inne antywirusy niesprawdzone |
+| Testy regresji | 135 z 135 |
 | Uszkodzone pliki | ok. 41 tys. losowo zepsutych plików: tylko zrozumiałe komunikaty, bez zawieszeń |
 | Data ważności wersji testowej | 30.04.2027 (`waznosc.py`); w wersji oficjalnej ustawić `WAZNA_DO = None` |
 | Porównanie z silnikiem NEC2 `nec2dxs1K5.exe` z 4nec2 | 308 modeli: zysk do 0,1 dB we wszystkich, impedancja do 1 % w 299 |

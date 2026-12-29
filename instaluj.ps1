@@ -161,6 +161,9 @@ function Install-Biblioteki($python) {
     if ($LASTEXITCODE -ne 0) { throw "Nie udało się utworzyć folderu na biblioteki:`n$Venv" }
     Write-Host 'Pobieram i instaluję biblioteki z pypi.org (ok. 90 MB)...'
     $log = Join-Path $Dane 'instalacja.log'
+    # Polskie litery w ścieżkach mają być czytelne także w komunikatach pip.
+    $env:PYTHONUTF8 = '1'
+    try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }
     & (Join-Path $Venv 'Scripts\python.exe') -m pip install --disable-pip-version-check --only-binary=:all: --log $log -r $Wymagania | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "Nie udało się zainstalować bibliotek. Sprawdź internet i miejsce na dysku, potem spróbuj ponownie.`n`nSzczegóły: $log" }
     & (Join-Path $Venv 'Scripts\python.exe') -c "import tkinter,numpy,matplotlib,PyNEC,momwire" | Out-Host

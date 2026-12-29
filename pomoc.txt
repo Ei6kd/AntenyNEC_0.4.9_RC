@@ -1,4 +1,4 @@
-﻿POMOC PROGRAMU AntenyNEC 0.4.9_RC
+﻿POMOC PROGRAMU AntenyNEC 0.4.9_RC2
 Ten sam tekst otwiera się w programie: menu Pomoc albo klawisz F1 (pomoc do otwartej karty).
 
 
@@ -32,6 +32,11 @@ Zgoda jest potrzebna raz. Okno wróci tylko wtedy, gdy biblioteki lub Python zos
 
 ## Instalacja się nie powiodła
 - Brak internetu: połącz się i uruchom uruchom.bat ponownie.
+- Nie widać pliku uruchom.bat: Windows ukrywa końcówki nazw, więc szukaj pliku „uruchom” z ikoną kół zębatych.
+- Pytanie o nieznanego wydawcę: wybierz „Uruchom”. Program nie ma płatnego podpisu cyfrowego. Pobieraj go tylko
+  ze strony podanej w rozdziale „Wersja testowa i zgłoszenia”.
+- Windows blokuje plik: usuń rozpakowany folder, kliknij ZIP prawym przyciskiem, wybierz „Właściwości”, zaznacz
+  „Odblokuj”, naciśnij OK i rozpakuj ZIP ponownie. Na komputerze firmowym może to zależeć od administratora.
 - Komputer firmowy: administrator mógł zablokować skrypty lub instalację. Poproś go o pomoc.
 - „Zamknij wszystkie okna AntenyNEC”: inna otwarta wersja używa tych samych bibliotek.
 - Szczegóły są w pliku instalacja.log w folderze %LOCALAPPDATA%\AntenyNEC.
