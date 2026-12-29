@@ -1,0 +1,350 @@
+﻿AntenyNEC 0.4.9_RC - WERSJA TESTOWA, LICZY DO 30.04.2027
+=======================================================
+
+To wersja do sprawdzenia przez użytkowników. Po 30.04.2027 przestaje liczyć anteny i trzeba pobrać nową.
+Wersja oficjalna będzie darmowa i bez daty końca. Twoje pliki pozostają nietknięte.
+Błędy i pomysły: menu Pomoc > "Zgłoś błąd lub pomysł...". Program przygotuje tekst, a Ty go wyślesz
+na adres ei6kd@yahoo.ie. Sam niczego nie wysyła. Nowe wersje:
+https://github.com/Ei6kd/AntenyNEC_0.4.9_RC/releases
+
+Program otwiera pliki anten z trzech programów, liczy je w NEC2 lub momwire i porównuje
+charakterystyki na jednym wykresie (do 8 anten).
+
+  MMANA-GAL        .maa
+  NEC / 4nec2      .nec, .inp (także symbole SY, funkcje, #12, 50%)
+  EZNEC            .ez
+
+PEŁNA POMOC jest w pliku pomoc.txt i w programie (menu Pomoc, F1).
+
+CO NOWEGO W 0.4.9_RC
+  - Data ważności: 30.04.2027, widoczna w tytule okna, z przypomnieniem przez ostatnie 14 dni.
+  - Okno "Zgłoś błąd lub pomysł...": wersje, ustawienia, anteny i ostatnie błędy, bez folderów i nazwy użytkownika.
+  - Naprawione: uszkodzony plik z ogromną liczbą segmentów lub powtórzeń zawieszał program. Teraz jest komunikat.
+  - Naprawione: wartości "nan", nieskończone i pierwiastek z liczby ujemnej w pliku były przyjmowane jako liczby.
+  - Naprawione: niektóre uszkodzone pliki dawały niezrozumiały angielski błąd.
+  - Odczyt poprawnych plików i wyniki obliczeń bez zmian względem 0.4.9.
+
+CO NOWEGO W 0.4.9, WYDANIE 1
+  - Test zbieżności liczy 3-4 podziały zamiast dwóch i osobno ocenia zysk, impedancję, SWR i rezonans.
+  - Model niekompletny: gdy program nie umie uwzględnić części pliku (np. LD 6, LD 7, obciążenie typu S), pyta przed
+    obliczeniem, a wynik jest trwale oznaczony na wykresach, w CSV, PDF i zapisie .nec.
+  - Karta "Dane i uwagi": OCENA WYNIKU i KONTROLA OBLICZEŃ (wersje, suma pliku, długości segmentów, warunki testów).
+    Można ją zapisać do pliku TXT.
+  - Gdy wynik jednego silnika może być niepewny, pojawia się przycisk "Policz oboma silnikami i porównaj".
+  - CSV ma trzy nowe kolumny na końcu: niekompletny, program, sha256_pliku.
+  - Naprawione: przy zagęszczaniu 5 razy grube druty wracały do podziału z pliku, zamiast dostać podział 3 razy gęstszy.
+    Dotyczyło podziału "automatycznie" dla plików .nec i .ez.
+  - Zwykłe obliczenia (zysk, impedancja, SWR, prądy) dają te same wyniki co w 0.4.8.
+
+CO NOWEGO W 0.4.8, WYDANIE 3
+  - Okno "Dopasowanie": kursor na wykresie pokazuje SWR, RL, Rs i Xs bez dopasowania i z nim. Trójkąt zaznacza najmniejszy
+    SWR, a gruba kreska pasmo pracy.
+  - Przycisk "Przenieś na kartę SWR": antena z dopasowaniem jako krzywa na kartach SWR i Wykres Smitha oraz w CSV.
+  - Pasmo pracy dla SWR do 2 (lub innej granicy): tabela na karcie SWR i przycisk "Policz pasmo", który sam dobiera zakres.
+
+CO NOWEGO W 0.4.8, WYDANIE 2
+  - Naprawiony błąd kreatora (był też w 0.4.7): przy wybranej ziemi wysokość zasilania nie trafiała do obliczeń i pojawiał
+    się komunikat "Drut leży na powierzchni ziemi", mimo wpisanej wysokości.
+  - Wysokość zasilania można wpisać także dla wolnej przestrzeni. Zapisuje się w pliku i działa po wybraniu ziemi.
+
+CO NOWEGO W 0.4.8, WYDANIE 1
+  - Kreator: promiennik i radiale można złożyć z 1-10 sekcji rur. Podajesz pierwszą średnicę (przy zasilaniu), a program
+    liczy następne: ze ścianki i luzu albo równomiernie. Każdą długość i średnicę można poprawić ręcznie.
+  - Strojenie zmienia tylko ostatnią sekcję. Kreator podaje, o ile zmieni się impedancja, gdy wydłużysz koniec o 10 mm.
+  - Karta budowy PDF ma listę rur do cięcia, z zakładkami.
+  - Okno "Wymiary" łączy jednakowe sekcje obu ramion i wszystkich radiali w jeden wiersz.
+
+CO NOWEGO W 0.4.7, WYDANIE 2
+  - Gdy drut leży dokładnie na ziemi (wysokość 0 m), program podaje prawdziwą przyczynę i mówi, co ustawić. Wcześniej
+    radził zmniejszyć liczbę segmentów, co tu nie pomaga.
+  - Kreator przypomina o wysokości, gdy antena jest zapisana dla wolnej przestrzeni.
+
+CO NOWEGO W 0.4.7, WYDANIE 1
+  - Przycisk "Nowa...": kreator anten GP 1/4, GP 5/8, dipol, J-Pole i Yagi 2-6 elementów. Dostraja wymiary silnikiem
+    momwire i zapisuje plik .maa.
+  - Okno "Dopasowanie...": cewka, kondensator, układ L, odcinek kabla. Podaje wartości, liczbę zwojów cewki,
+    napięcia, straty i pasmo pracy.
+  - Okno "Szukanie rezonansów..." (menu Antena): rezonanse i minima SWR w szerokim zakresie.
+  - "Karta budowy PDF..." (menu Plik): wymiary, materiały, dopasowanie i wykresy do wydruku.
+  - Pliki .nec z kilkoma częstotliwościami: wybór z listy pola "Częstotliwość" i wyraźne ostrzeżenie. Gdy
+    charakterystyka ma w pliku własną kartę FR, program bierze jej częstotliwość.
+  - Dipol poziomy w wolnej przestrzeni: kąt maksimum nie jest już przypadkowy (gwiazdka i wyjaśnienie).
+
+CO NOWEGO W 0.4.6, WYDANIE 3
+  - Okno "Kabel zasilający": Belden H1000 i H1000B. K0, K1, K2 wyznaczone z kart Beldena.
+
+CO NOWEGO W 0.4.6, WYDANIE 2
+  - Okno "Kabel zasilający": 153 kable z programu SimNEC 5.6 (licencja MIT) ze współczynnikami K0, K1, K2,
+    pole "Szukaj na liście" i własny kabel opisany przez K0, K1, K2.
+  - Program ocenia dane kabla: sprawdzone z kartą producenta, niesprawdzone albo wątpliwe.
+
+CO NOWEGO W 0.4.6, WYDANIE 1
+  - Przycisk "Wymiary...": zmiana długości i promieni drutów, cewek, kondensatorów i skali całej anteny.
+    Plik źródłowy zostaje bez zmian. Zmieniona antena ma dopisek [zm.]. Zapis do nowego pliku .maa lub .nec.
+  - Strojenie: program sam szuka wymiaru, przy którym X = 0 albo SWR jest najmniejszy.
+  - Przycisk "Kabel..." na kartach "SWR" i "Wykres Smitha": SWR przy nadajniku, strata w kablu i moc w antenie.
+    Pomiar .s1p zrobiony przez kabel można przeliczyć na zaciski anteny. CSV: dwie nowe kolumny na końcu wiersza.
+  - Ostrzeżenie, gdy radiale wychodzące z jednego punktu mają różną grubość.
+  - Ramka przy kursorze: "azymut maks." i "kąt maks.", gdy pokazany jest kierunek maksimum anteny.
+  - Bez zmiany wymiarów wyniki są takie same jak w 0.4.5. Program używa tego samego środowiska (venv_0.4.4).
+
+CO NOWEGO W 0.4.5, WYDANIE 2
+  - uruchom.bat sam sprawdza, czy jest Python i biblioteki. Gdy czegoś brakuje, pokazuje okno z listą składników
+    i pyta o zgodę. Bez zgody niczego nie pobiera ani nie instaluje.
+  - Warunki licencji: LICENCJA.txt.
+
+CO NOWEGO W 0.4.5, WYDANIE 1
+  - Wysokość: dwa nowe sposoby, "punkt zasilania na [m]" i "najniższy punkt na [m]". Podnoszenie przyjmuje
+    liczby ujemne, czyli opuszcza antenę.
+  - Przycisk "Osobno...": okno "Wysokości anten", w którym każda antena ma własny sposób, wartość i strzałki
+    do podnoszenia i opuszczania. Od razu widać wysokość najniższego punktu, zasilania i czubka.
+  - Ten sam plik można dodać kilka razy, np. żeby porównać jedną antenę na trzech wysokościach.
+  - Karta "Geometria" rysuje antenę na ustawionej wysokości.
+  - Wysokość czubka w legendzie, gdy anteny stoją różnie. CSV: dwie nowe kolumny na końcu wiersza.
+  - Wpis "nan" w polu liczbowym jest odrzucany jako błędna liczba.
+  - Obliczenia bez zmian względem 0.4.4. Program używa tego samego środowiska (venv_0.4.4).
+
+CO NOWEGO W 0.4.4, WYDANIE 2
+  - Karty "SWR" i "Wykres Smitha": przycisk "Usuń pomiar" z listą wczytanych plików .s1p. Usuwa jeden wybrany
+    pomiar albo wszystkie, bez zamykania programu. Pliki na dysku zostają.
+  - Karta "Wykres Smitha": przycisk "Dodaj pomiar...", dotąd tylko na karcie "SWR".
+  - Obliczenia bez zmian względem wydania 1.
+
+CO NOWEGO W 0.4.4, WYDANIE 1
+  - Drugi silnik obliczeń: momwire 0.110.0 (Steven Burns, licencja MIT). Pole "Silnik obliczeń": NEC2
+    (domyślny), momwire albo oba (porównanie). Działa dla charakterystyk, SWR, wykresu Smitha, prądów,
+    podziału automatycznego, testu zbieżności i zapisu CSV.
+  - "Oba (porównanie)": wyniki NEC2 (linia ciągła) i momwire (kreski, "mw:") na jednym wykresie, a na karcie
+    "Dane i uwagi" różnica w procentach. Powyżej 5 % program ostrzega.
+  - Podpowiedź, by użyć momwire przy rurach o różnych średnicach i drutach dotykających ziemi.
+  - Wyniki silnika NEC2 bez zmian względem 0.4.3, wydanie 3.
+  - Wersja ma osobne środowisko: %LOCALAPPDATA%\AntenyNEC\venv_0.4.4. Wersje 0.4.2 i 0.4.3 działają dalej
+    niezależnie. momwire zapisuje pomocnicze tablice w %LOCALAPPDATA%\momwire (można je usunąć).
+  Ograniczenia momwire: wolniejszy nad ziemią "Sommerfeld", młody projekt, niesprawdzony pomiarem anteny.
+
+CO NOWEGO W 0.4.3, WYDANIE 3
+  - Karta "Prądy": rysunek anteny z krzywą prądu i napięcia wzdłuż promiennika i przeciwwag. Strona drutu
+    pokazuje fazę. Obrót, powiększenie i odczyt segmentu myszą.
+  - Karta "Prądy": tabela wszystkich segmentów z prądem [A], napięciem [V] i fazami, połączona z rysunkiem.
+  - Karty "SWR" i "Wykres Smitha": do 1000 punktów (było 201) i przycisk z zalecaną liczbą dla wpisanego
+    zakresu. Długie krzywe liczy kilka procesów naraz, z tym samym wynikiem.
+  - Domyślna liczba punktów SWR: 41 (było 21), bo tyle jest zalecane dla domyślnego zakresu.
+  - Zysk, impedancja, SWR i prądy bez zmian względem wydania 2.
+
+CO NOWEGO W 0.4.3, WYDANIE 2
+  - Podział "automatycznie" (pole "Segmentów na falę"): program liczy kilka podziałów, wybiera ten z testem
+    średniego zysku najbliższym 1 i podaje zakres niepewności R, X i SWR. Działa dla .maa, .nec i .ez.
+  - Pomiar z analizatora (.s1p, S11 z .s2p) na kartach "SWR" i "Wykres Smitha", z różnicą względem modelu.
+  - Karta "Charakterystyki": zysk każdej anteny pod kursorem.
+  - Zapis krzywych SWR do CSV z kart "SWR" i "Wykres Smitha".
+  - Domyślny podział (90) i jego wyniki bez zmian.
+
+CO NOWEGO W 0.4.3, WYDANIE 1
+  - Karta "Prądy": rozkład prądu [A] i napięcia [V] wzdłuż promiennika albo dowolnego przewodu, dla wpisanej
+    mocy, wartości skuteczne lub szczytowe. Pod kursorem: położenie, prąd, napięcie i fazy.
+  - Karta "Dane i uwagi": napięcie, prąd i moc źródeł oraz napięcie, prąd i strata każdej cewki i kondensatora.
+  - Zapis prądów i napięć do CSV (Plik > Zapisz dane wykresu CSV, gdy otwarta jest karta "Prądy").
+  - Test testy\porownaj_prady.py: prądy i ładunki zgodne z silnikiem 4nec2 do 0,04 %.
+  - Zysk, impedancja i SWR bez zmian względem 0.4.2, wydanie 6.
+  Ograniczenie: napięcie to potencjał drutu względem otoczenia (ziemi). Nad ziemią "Sommerfeld" ładunek
+  odbity jest liczony w przybliżeniu.
+
+CO NOWEGO W 0.4.2, WYDANIE 6
+  - Karta "Pion - skala prosta": po najechaniu kursorem kąt oraz zysk każdej anteny w dBi i dBd.
+  - Karta "Geometria": wybór anten - wszystkie widoczne obok siebie (ta sama skala), razem albo jedna.
+    Obrót rysunku nie znika już po zmianie ustawień.
+  - NAPRAWIONE (wpływa na wynik): test średniego zysku i siatka azymutu były za rzadkie dla układów
+    szerszych niż ok. 10 długości fali. Zysk był zaniżony o 0,1 dB przy 20 i 0,2 dB przy 30 długościach fali.
+    Mniejszych anten to nie dotyczy.
+  - Ostrzeżenie, gdy karta LD 5 podaje oporność tylko dla części drutu (program przyjmuje cały drut).
+
+CO NOWEGO W 0.4.2, WYDANIE 5
+  - NAPRAWIONE: karta "Pion - skala prosta" ucinała krzywe poniżej "Zakresu wykresu" (domyślnie 30 dB).
+    Teraz skala sama obejmuje całe krzywe, a pole "Zysk od" i kółko myszy pozwalają ją zmienić.
+    "Zakres wykresu" dotyczy już tylko karty "Charakterystyki". Wyniki obliczeń bez zmian.
+
+CO NOWEGO W 0.4.2, WYDANIE 4
+  - Karta "Wykres Smitha": te same punkty co na karcie SWR, siatka podpisana w omach, okręgi SWR 2 i 3,
+    powiększanie kółkiem myszy.
+  - Po najechaniu kursorem: f, SWR, Return Loss, Rs, Xs, Rp, Xp oraz Ls albo Cs najbliższego policzonego punktu.
+  - Wyniki obliczeń bez zmian.
+
+CO NOWEGO W 0.4.2, WYDANIE 3
+  - NAPRAWIONE: żółty pasek nie znikał po "Oblicz", gdy wcześniej policzono SWR. Teraz pasek dotyczy
+    otwartej karty, a "Oblicz" odświeża też policzone wcześniej krzywe SWR widocznych anten.
+  - NAPRAWIONE (wpływa na wynik): korekcja skoków średnicy na wykresie SWR zależała od wpisanego zakresu
+    i przy szerokim zakresie mogła się wyłączyć bez ostrzeżenia. Teraz jest taka sama jak w tabeli.
+    Wykresy SWR anten z rur o różnych średnicach z własnym zakresem Od-Do policz od nowa.
+  - NAPRAWIONE: zapis .nec używał podziału na segmenty z poprzedniego obliczenia, a nie z ustawień.
+  - NAPRAWIONE: awaria silnika przy jednej antenie oznaczała jako błędne wszystkie liczone razem.
+  - NAPRAWIONE: samo wejście w pole kąta i wyjście z niego wyłączało tryb automatyczny.
+  - "Policz SWR" i test zbieżności nie przerywają już trwających obliczeń. Od tego jest "Przerwij".
+  - Komunikaty po polsku, gdy pliku nie da się odczytać lub zapisać (np. CSV otwarty w Excelu).
+
+CO NOWEGO W 0.4.2, WYDANIE 2
+  - Karta SWR: krzywa nie jest już ucinana na 10. Skala dobiera się sama (powyżej 10 logarytmiczna),
+    można ją ustawić ręcznie, przewijać i powiększać kółkiem myszy.
+  - Po najechaniu kursorem na wykres SWR: częstotliwość, SWR, Return Loss, Rs i Xs każdej anteny,
+    w najbliższym policzonym punkcie.
+  - Nowa, szczegółowa pomoc ze spisem rozdziałów i wyszukiwaniem. F1 otwiera pomoc do otwartej karty.
+  - Wyniki obliczeń bez zmian.
+
+CO NOWEGO W 0.4.2
+  - Korekcja skoków średnicy rur (metoda Leesona), domyślnie włączona. NEC2 źle liczy elementy z rur
+    teleskopowych. Program zastępuje taki element jednolitym prętem o tym samym rezonansie i pisze o tym
+    na karcie "Dane i uwagi". Yagi 20m5elya z EZNEC: bez korekcji 6,0 - j3,8 om, z korekcją
+    22,2 - j14,2 om, EZNEC 22,1 - j14,3 om.
+    Korygowane są proste, symetryczne elementy bliskie rezonansu (do 15 %), zasilane w środku, albo
+    ćwierćfalowe stojące na ziemi. Przy bardzo dużych skokach (ponad 3 razy) korekcja jest przybliżona.
+    Pole wyboru "Koryguj skoki średnicy rur" ją wyłącza: wynik jest wtedy taki jak w zwykłym NEC2 / 4nec2.
+  - Gdy skoku średnicy nie da się skorygować, program ostrzega i podaje powód (już od różnicy 2 %).
+  - NAPRAWIONY BŁĄD odczytu rur stopniowanych z plików .maa, typ 0 i 2 (symetryczne od środka).
+    Typ 0 był czytany jako gruby na jednym końcu, a w typie 2 rura środkowa była dwa razy za długa.
+    Wyniki takich plików z wcześniejszych wersji trzeba policzyć od nowa. Typy 1 i 3 były poprawne.
+  - Ostrzeżenie o drutach niżej niż 0,001 długości fali nad gruntem (Sommerfeld).
+  - Nowy test: testy\porownaj_z_eznec.py porównuje 33 modele z biblioteki EZNEC z wynikami EZNEC.
+
+CO NOWEGO W 0.4.1
+  - Segmentów na falę (.maa): nowa możliwość "jak MMANA". Program bierze z pliku DM1, DM2, SC i EC
+    i zagęszcza podział przy końcach drutów tak jak MMANA-GAL. Domyślnie nadal 90, wyniki bez zmian.
+    Różnice względem MMANA: drut ze źródłem ma o jeden segment inaczej, segmenty przy grubszym drucie
+    są dłuższe (wymaga tego NEC2), rury stopniowane są dzielone równo. Przy nietypowym SC (np. 1,2)
+    krótkie druty mogą mieć o 2 segmenty inaczej.
+  - Ostrzeżenie o skoku średnicy: gdy stykają się dwa druty o promieniach różnych co najmniej 1,5 raza
+    (próg umowny). NEC2 liczy wtedy impedancję niedokładnie. Przykład 07: NEC2 909 + j216 om (podział
+    "jak MMANA"), MMANA 291 - j422 om. Po zrównaniu średnic oba programy się zgadzają.
+  - CSV: kolumna z podziałem na segmenty.
+  - Przykład 13: dwie 5/8 obok siebie co 0,65 lambda (większy zysk niż przy 1 lambda).
+  - Testy: wartości z podręcznika Bieńkowskiego i Lipińskiego (1978) oraz podział MMANA. Razem 21 testów.
+
+CO NOWEGO W 0.4
+  Poprawione obliczenia:
+  - Pole "pionowe (V)" i "poziome (H)": wcześniej program pokazywał osie elipsy polaryzacji,
+    więc antenę poziomą rysował jako pionową. Zysk całkowity był poprawny.
+    Błąd dotyczył wersji 0.1-0.3 i pierwszego wydania 0.4, poza ziemią "jak MMANA".
+  - Dokładniejsze krzywe przy głębokich zerach (wcześniej dno zera było zawyżone nawet o 3 dB).
+  - Wykres SWR używa tego samego podziału na segmenty co tabela.
+  - Karta EK (grube druty) działa. Wcześniej była po cichu ignorowana.
+  - Podział plików .maa zagęszcza się, gdy wpiszesz częstotliwość wyższą niż w pliku.
+    Ostrzeżenie o za długich segmentach uwzględnia wpisaną częstotliwość.
+  - GE 1 bez karty GN = wolna przestrzeń (jak silnik NEC2 w 4nec2), z ostrzeżeniem.
+  - Symbole o nazwach "in", "as", "if" itp. nie blokują już plików 4nec2.
+  Nowe i jawne:
+  - R x AGT: szacunek rezystancji z bilansu mocy (karta "Dane i uwagi").
+  - Test średniego zysku liczony zawsze, także przy wyłączonej poprawce.
+  - Grunt i wysokość czubka na wykresach oraz ostrzeżenie, gdy anteny liczono w różnych warunkach.
+  - CSV: grunt, wysokość, silnik, AGT.
+  - Wykres SWR podaje warunki, a żółty pasek pojawia się też, gdy SWR jest nieaktualny.
+  - Eksport .nec wymienia wszystkie uproszczenia, także w samym pliku.
+  - Przykład 12: dwie 5/8 obok siebie co 1 lambda, z liniami zasilającymi.
+  - Folder testy: testuj.bat (obecnie 7-10 min) i testuj_4nec2.bat (porównanie z silnikiem 4nec2)
+    oraz porownaj_przyklady.bat (dokładność wyników i wykresów, raport w testy\wyniki).
+    Test można przerwać przyciskiem. Potem otwiera się przeglądarka wykresów: Spacja = odtwarzaj / pauza,
+    strzałki = poprzedni / następny. Bez ponownego testu otwiera ją pokaz_porownanie.bat.
+
+CO NOWEGO W 0.3
+  - Zysk w wybranym kierunku jednocześnie w dBi i dBd (kolumny ze strzałką).
+  - Wykresy w dBi albo dBd (Widok > Jednostka wykresów). dBd = dBi - 2,15.
+  - Kliknięcie wykresu ustawia kierunek.
+  - Liczby w prawym dolnym rogu są opisane po polsku: to położenie kursora.
+  - CSV zawiera obie jednostki.
+
+CO NOWEGO W 0.2
+  Poprawione:
+  - Kierunek przekroju: suwaki nad wykresem, opis działania, kropki i linia kierunku,
+    kolumna "W kier. dBi", strzałka na karcie Geometria. Program mówi wprost, gdy
+    antena jest dookólna i zmiana azymutu nic nie zmieni.
+  - Wpisany kąt nie jest już zaokrąglany (w 0.1 azymut 10 st. był liczony jako 9 st.).
+  - Skala wykresu nie skacze podczas zmiany kąta.
+  - Wyłączenie poprawki AGT działa także dla ziemi "jak MMANA" (w 0.1 nie działało).
+  - Legenda mieści się w oknie; program sam wczytuje plik zmieniony na dysku.
+  Nowe:
+  - Żółty pasek, gdy wykres nie odpowiada bieżącym ustawieniom.
+  - Menu Dokładność: test zbieżności i test silnika na antenach wzorcowych.
+  - Gęstsza siatka kątów, gdy antena ma wąskie listki.
+  - Położenie maksimum z dokładnością 0,1 st.; kąty w CSV razem z warunkami obliczeń.
+  - Ostrzeżenia: drut dotykający gruntu, drut stalowy.
+  - Pomoc: "Co oznaczają ustawienia i wykresy".
+
+JAK URUCHOMIĆ (Windows 10/11, 64 bity)
+  1. Rozpakuj cały ZIP do zwykłego folderu (nie uruchamiaj ze środka ZIP-a).
+  2. Kliknij dwa razy uruchom.bat.
+  3. WAŻNE: za pierwszym razem MUSISZ ZEZWOLIĆ NA INSTALACJĘ. Pojawi się okno "zgoda na instalację" z listą
+     składników. Przeczytaj ją, zaznacz "Zgadzam się..." i naciśnij "Zainstaluj".
+     Bez zgody nic się nie zainstaluje, ale program się nie uruchomi.
+  4. Poczekaj kilka minut. Program otworzy się sam. Następnym razem uruchomi się od razu.
+
+  Co się instaluje: Python 3.13 z python.org (tylko gdy nie masz odpowiedniego, 64-bitowego 3.11-3.14)
+  i biblioteki z pypi.org. Potrzebny jest internet i ok. 0,5 GB na dysku, bez uprawnień administratora.
+  Windows może też sam zapytać, czy uruchomić plik z internetu.
+
+JAK USUNĄĆ
+  Skasuj folder programu i folder %LOCALAPPDATA%\AntenyNEC. Python, jeśli zainstalował go ten program i nie jest
+  Ci potrzebny, odinstaluj w Ustawieniach Windows (Aplikacje).
+
+JAK UŻYWAĆ
+  1. "Dodaj pliki..." - możesz wybrać kilka naraz. Przykłady są w folderze przyklady.
+  2. Ustaw warunki. Do uczciwego porównania wybierz tę samą ziemię i częstotliwość.
+     "Wysokość" ustawia wszystkie anteny naraz, a przycisk "Osobno..." każdą osobno.
+  3. "Oblicz" (F5).
+  4. Karta "Dane i uwagi" pokazuje, co program zmienił lub pominął. Zajrzyj tam zawsze.
+
+ZIEMIA
+  wolna przestrzeń          najlepsza dla anteny na wysokiej górze, pokazuje też kąty w dół
+  idealna                   doskonale przewodząca
+  rzeczywista (jak MMANA)   prądy nad idealną ziemią, charakterystyka nad gruntem
+  rzeczywista (Sommerfeld)  dokładniejsza, jak w 4nec2 i EZNEC "High Accuracy"
+
+CZEGO TA WERSJA NIE UMIE
+  - drutów pod ziemią (ograniczenie NEC2), płatów SP/SM, kart NEC-4 i NEC-5
+  - izolacji drutów, drugiego ośrodka gruntu, pułapek LD 6 i izolacji LD 7 z 4nec2 oraz obciążeń typu S z MMANA
+    (pyta o zgodę i oznacza wynik jako niekompletny)
+  - korekcji skoków średnicy w elementach zagiętych, niesymetrycznych, z cewką poza środkiem
+    albo połączonych z kilkoma drutami (ostrzega); optymalizacji
+  - poprawnego liczenia bardzo bliskich, grubych drutów (np. część anten J-pole);
+    pokazuje wtedy ostrzeżenie o teście średniego zysku
+  - otwierania plików wyników .mab (w MMANA zapisz antenę jako .maa)
+
+Plik .maa nie zawiera parametrów gruntu, dlatego program przyjmuje er 13 i 5 mS/m.
+MMANA i NEC dzielą druty inaczej, więc impedancja może się nieco różnić.
+Czytnik .ez opiera się na nieoficjalnym opisie formatu.
+
+JAK SPRAWDZIĆ WYNIK
+  1. Menu Dokładność > Test zbieżności. Progi umowne: zysk 0,1 dB, impedancja 5 %, rezonans 0,25 %.
+  2. Karta "Dane i uwagi", OCENA WYNIKU: test średniego zysku powinien wynosić 0,95-1,05.
+  3. Porównaj z programem, z którego pochodzi plik.
+
+PLIKI
+  README.md            opis programu na stronę GitHub
+  REGULA_PROJEKTU.md   zasada, według której program jest rozwijany
+  anteny_gui.py   okno programu
+  czytniki.py     odczyt .maa, .nec, .ez
+  silnik.py       obliczenia
+  wymiary.py      zmiana wymiarów i strojenie
+  kabel.py        kabel zasilający
+  kable_simnec.py dane kabli z SimNEC (licencja MIT)
+  prady.py        rozkład prądu i napięcia
+  pomiar.py       odczyt pomiarów .s1p
+  kreator.py      projektowanie nowych anten
+  dopasowanie.py  układy dopasowania
+  karta_pdf.py    karta budowy PDF
+  narzedzia_gui.py okna: kreator, dopasowanie, rezonanse
+  momwire_silnik.py łącznik z silnikiem momwire
+  wspolne.py      funkcje wspólne
+  waznosc.py      data ważności wersji testowej i adresy
+  zgloszenie.py   okno "Zgłoś błąd lub pomysł"
+  pomoc.txt       pełna pomoc, otwierana też w programie
+  uruchom.bat     start programu
+  instaluj.ps1    instalacja Pythona i bibliotek po uzyskaniu zgody, uruchamia ją uruchom.bat
+  testy\          testy przed wydaniem (najpierw raz uruchom uruchom.bat)
+
+LICENCJE
+  LICENCJA.txt           warunki po polsku: program darmowy dla każdego, wyniki wolno publikować
+  LICENSE.txt            pełny tekst GNU GPL 3 (wiążący)
+  LICENCJE_INNYCH.txt    licencje bibliotek i cudzych plików
+  Program: GPL-3.0, bo używa PyNEC / nec2++ (GPL).
+  Układ plików .ez opracowano na podstawie projektów:
+    Ez2Nec      https://github.com/HanleyStrappman/Ez2Nec        Apache-2.0
+    antennaknobs https://github.com/stevenmburns/antennaknobs    MIT, (c) 2024 Steven Burns
+  Przykład 11m_Gain_Master_EZNEC.ez:
+    https://github.com/lonney9/Antenna-Models                    MIT, (c) 2024 Lonney

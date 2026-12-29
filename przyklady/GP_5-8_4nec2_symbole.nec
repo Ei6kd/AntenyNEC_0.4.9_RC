@@ -1,0 +1,17 @@
+CM GP 5/8 fali 27.2 MHz, zapis 4nec2 z symbolami SY
+CE
+SY len=7.0, rad=2.75	'promiennik i radiale [m]
+SY h=11	'wysokosc podstawy
+GW 1 1 0 0 h 0 0 h+0.1 0.015
+GW 2 69 0 0 h+0.1 0 0 h+len 0.015
+GW 3 25 0 0 h rad 0 h 0.005
+GW 4 25 0 0 h rad*cos(90) rad*sin(90) h 0.005
+GW 5 25 0 0 h rad*cos(180) rad*sin(180) h 0.005
+GW 6 25 0 0 h rad*cos(270) rad*sin(270) h 0.005
+GE 1
+LD 0 1 1 1 0 1.05uH 0
+LD 5 0 0 0 3.5e7
+GN 2 0 0 0 13 0.005
+EX 0 1 1 0 1 0
+FR 0 1 0 0 27.2 0
+EN

@@ -1,0 +1,1370 @@
+﻿POMOC PROGRAMU AntenyNEC 0.4.9_RC
+Ten sam tekst otwiera się w programie: menu Pomoc albo klawisz F1 (pomoc do otwartej karty).
+
+
+# Do czego służy program
+
+AntenyNEC otwiera modele anten zapisane w trzech programach, liczy je tym samym silnikiem
+(NEC2, momwire albo oboma) i pokazuje na wspólnych wykresach. Dzięki temu można uczciwie porównać do 8 anten naraz.
+
+- MMANA-GAL: pliki .maa
+- NEC i 4nec2: pliki .nec i .inp, także z symbolami SY
+- EZNEC: pliki .ez
+
+Program podaje zysk, charakterystykę w poziomie i w pionie, impedancję, SWR, Return Loss oraz rozkład
+prądu i napięcia wzdłuż anteny.
+Typową antenę (GP, 5/8 fali, dipol, J-Pole, Yagi) zrobisz w kreatorze (rozdział „Nowa antena”). Dowolnej innej
+program nie narysuje, ale może zmienić jej wymiary i ją dostroić (rozdział „Wymiary i strojenie”). Plik źródłowy zostaje bez zmian. Możesz też zmienić plik w programie, z którego pochodzi,
+zapisać go i ponownie nacisnąć „Oblicz”. Program sam wczyta zmieniony plik.
+
+
+# Pierwsze uruchomienie i zgoda na instalację
+Program potrzebuje Pythona i bibliotek do obliczeń. Plik uruchom.bat sam sprawdza, czy są na komputerze. Gdy
+czegoś brakuje, otwiera okno „zgoda na instalację” i czeka na Twoją decyzję.
+- 1. Przeczytaj listę: co się zainstaluje, skąd, ile zajmie miejsca i na jakiej licencji.
+- 2. Zaznacz „Zgadzam się na pobranie i instalację…”. Dopiero wtedy działa przycisk „Zainstaluj”.
+- 3. Naciśnij „Zainstaluj” i poczekaj kilka minut. Program otworzy się sam.
+
+Przycisk „Nie zgadzam się” albo zamknięcie okna oznacza brak zgody. Nic się wtedy nie pobiera i nie instaluje, ale
+program się nie uruchomi. Zdanie możesz zmienić, uruchamiając uruchom.bat jeszcze raz.
+Jeśli masz już 64-bitowy Python od 3.11 do 3.14, program go użyje i niczego w nim nie zmieni.
+Zgoda jest potrzebna raz. Okno wróci tylko wtedy, gdy biblioteki lub Python zostaną usunięte albo uszkodzone.
+
+## Instalacja się nie powiodła
+- Brak internetu: połącz się i uruchom uruchom.bat ponownie.
+- Komputer firmowy: administrator mógł zablokować skrypty lub instalację. Poproś go o pomoc.
+- „Zamknij wszystkie okna AntenyNEC”: inna otwarta wersja używa tych samych bibliotek.
+- Szczegóły są w pliku instalacja.log w folderze %LOCALAPPDATA%\AntenyNEC.
+
+## Jak usunąć program
+Skasuj folder programu i folder %LOCALAPPDATA%\AntenyNEC. Python odinstalujesz w Ustawieniach Windows (Aplikacje).
+
+
+# Szybki start
+
+- 1. Naciśnij „Dodaj pliki…” i wybierz jeden lub kilka plików. Przykłady są w folderze „przyklady”.
+- 2. W polu „Ziemia” wybierz to samo dla wszystkich anten, np. „wolna przestrzeń”.
+- 3. Naciśnij „Oblicz” albo klawisz F5.
+- 4. Obejrzyj kartę „Charakterystyki”. Suwakami lub kliknięciem wykresu wybierz kierunek.
+- 5. Przejdź na kartę „SWR” i naciśnij „Policz SWR widocznych anten”.
+- 6. Zawsze zajrzyj na kartę „Dane i uwagi”. Są tam ostrzeżenia, które mówią, czy wynikowi można ufać.
+
+
+# Wersja testowa i zgłoszenia
+
+To wersja testowa (RC). Służy do sprawdzenia, jakie błędy pojawiają się na różnych komputerach i jakich funkcji brakuje.
+Wyniki porównano z innymi programami, ale nie z pomiarem prawdziwej anteny.
+
+## Data ważności
+Ta wersja liczy anteny do 30.04.2027 włącznie. Data jest w tytule okna.
+- Przez ostatnie 14 dni program przypomina o niej przy starcie.
+- Od 1.05.2027 nie zaczyna żadnych obliczeń. Nadal otwiera pliki, pokazuje geometrię, zapisuje .nec i .maa oraz pomoc.
+- Nowa wersja będzie tutaj: https://github.com/Ei6kd/AntenyNEC_0.4.9_RC/releases
+- Twoich plików program nie usuwa ani nie zmienia.
+- Data jest odczytywana z zegara komputera. Program nie łączy się w tym celu z internetem.
+Wersja oficjalna będzie darmowa i bez daty końca.
+
+## Zgłoś błąd lub pomysł
+Menu Pomoc > „Zgłoś błąd lub pomysł…” otwiera okno z gotowym tekstem.
+- W górnym polu opisz, co się stało i po jakich czynnościach, albo jakiej funkcji brakuje.
+- Niżej widzisz całą treść: wersje programu i Windows, ustawienia, nazwy i wyniki wczytanych anten, ostatnie komunikaty
+  o błędach. Folder domowy i nazwa użytkownika komputera są usuwane.
+- „Dołącz treść pliku zaznaczonej anteny” pomaga powtórzyć błąd. Nie zaznaczaj, jeśli nie chcesz pokazywać modelu.
+  Plik .ez jest binarny, więc dołącz go osobno.
+- „Zapisz do pliku…” albo „Kopiuj do schowka”, a potem wyślij tekst na adres ei6kd@yahoo.ie.
+  Program sam niczego nie wysyła.
+Przeczytaj treść przed wysłaniem: nazwa pliku lub tytuł anteny też mogą zawierać dane, których nie chcesz podawać.
+
+
+# Menu i klawisze
+
+## Menu Plik
+- Nowa antena (kreator)… (Ctrl+N): tworzy typową antenę dla wybranego pasma i zapisuje ją jako plik .maa.
+- Dodaj pliki… (Ctrl+O): dodaje anteny do listy. Nie usuwa poprzednich.
+- Dodaj pomiar .s1p…: wczytuje pomiar z analizatora antenowego na karty „SWR” i „Wykres Smitha”.
+- Usuń pomiary z wykresów: usuwa z ekranu wszystkie pomiary naraz. Plików na dysku nie rusza. Jeden wybrany
+  pomiar usuniesz przyciskiem „Usuń pomiar” na kartach „SWR” i „Wykres Smitha”.
+- Zapisz wykres PNG… (Ctrl+S): zapisuje obraz z otwartej karty. Z karty „Dane i uwagi” zapisuje
+  wykres „Charakterystyki”.
+- Zapisz dane wykresu CSV…: zapisuje liczby do Excela. Z karty „Prądy” zapisuje prądy i napięcia,
+  z kart „SWR” i „Wykres Smitha” krzywe SWR, a z każdej innej charakterystyki.
+- Zapisz dane i uwagi do pliku TXT…: zapisuje treść karty „Dane i uwagi” zaznaczonej anteny, z warunkami obliczeń.
+- Zapisz zaznaczoną antenę jako .nec…: tworzy plik dla 4nec2 i innych programów NEC2.
+- Zapisz zaznaczoną antenę jako .maa…: nowy plik MMANA ze zmienionymi wymiarami. Tylko dla anten z plików .maa.
+- Karta budowy PDF…: wymiary, materiały, dopasowanie i wykresy zaznaczonej anteny do wydruku.
+- Zakończ: zamyka program i przerywa obliczenia.
+
+## Menu Antena
+
+- Wymiary i strojenie…: zmiana długości, promieni, cewek i skali zaznaczonej anteny, automatyczne strojenie
+- Wysokości anten…: osobna wysokość każdej anteny
+- Kabel zasilający…: SWR przy nadajniku i strata w kablu
+- Dopasowanie…: cewka, kondensator, układ L albo odcinek kabla, które doprowadzą antenę do 50 Ω
+- Szukanie rezonansów…: na jakich częstotliwościach antena ma rezonans lub mały SWR
+
+## Menu Dokładność
+- Test zbieżności widocznych anten: liczy 3–4 podziały i ocenia, czy wynik zależy od podziału na segmenty.
+- Policz oboma silnikami: liczy anteny silnikami NEC2 i momwire i pokazuje różnice.
+- Test silnika na antenach wzorcowych: porównuje silnik z wynikami znanymi z teorii.
+
+## Menu Pomoc
+- Pomoc (cały program): ten tekst od początku.
+- Pomoc do tej karty (F1): rozdział o otwartej karcie.
+- Zgłoś błąd lub pomysł…: przygotowuje tekst zgłoszenia (rozdział „Wersja testowa i zgłoszenia”).
+- O programie: wersja, data ważności i użyte biblioteki.
+
+## Klawisze
+    F1        pomoc do otwartej karty
+    F5        oblicz (w trakcie liczenia: przerwij)
+    Ctrl+N    nowa antena (kreator)
+    Ctrl+O    dodaj pliki
+    Ctrl+S    zapisz wykres PNG
+    Delete    usuń zaznaczoną antenę z listy
+    Esc       zamknij okno pomocy
+
+
+# Lista anten
+
+## Przyciski
+- Nowa…: otwiera kreator anten. Opis w rozdziale „Nowa antena”.
+- Dodaj pliki…: jak w menu Plik. Najwyżej 8 anten, każda w swoim kolorze.
+- Usuń: usuwa zaznaczoną antenę z listy. Pliku na dysku nie rusza.
+- Wymiary…: zmiana wymiarów i strojenie zaznaczonej anteny. Opis w rozdziale „Wymiary i strojenie”.
+- Oblicz (F5): liczy wszystkie anteny z listy. W czasie liczenia zmienia się w „Przerwij”.
+
+## Kolumny
+- ☑ / ☐: czy antena jest na wykresach. Zmieniasz to kliknięciem. Test zbieżności i SWR liczą tylko
+  anteny z ☑.
+- Antena: nazwa pliku.
+- Maks. dBi: największy zysk całkowity ze wszystkich kierunków.
+- Kąt: kąt wzniesienia, pod którym wypada to maksimum. 0° to horyzont. Gwiazdka przy kącie oznacza, że
+  zysk jest prawie jednakowy w szerokim zakresie kątów, np. dookoła poziomego dipola w wolnej przestrzeni. Program
+  pokazuje wtedy kierunek najbliższy horyzontu, a nie jedyne maksimum.
+- → dBi, → dBd: zysk w kierunku ustawionym suwakami, dla pola wybranego w „Widok”. „brak” oznacza,
+  że w tym kierunku nie ma promieniowania, np. pod ziemią.
+- SWR: dopasowanie pierwszego źródła względem oporu z pola „SWR względem [Ω]”, przy częstotliwości
+  obliczeń.
+- „–” oznacza, że anteny jeszcze nie policzono. „błąd”: przyczyna jest na karcie „Dane i uwagi”.
+
+Zaznaczony wiersz decyduje, którą antenę pokazuje karta „Dane i uwagi”. Na karcie „Geometria” wybierasz
+anteny w polu „Pokaż”.
+
+
+# Nowa antena (kreator)
+
+Kreator robi typową antenę z wymiarów startowych, dostraja ją silnikiem i zapisuje jako plik .maa. Plik otworzysz też
+w MMANA-GAL. Otwiera go przycisk „Nowa…” nad listą anten.
+
+- 1. Wybierz typ anteny i pasmo. Program wpisze wymiary startowe. Częstotliwość możesz zmienić (Enter przelicza wymiary).
+- 2. Popraw średnice na takie, jakie masz. To ważne: grubość zmienia długość rezonansową.
+- 3. Naciśnij „Policz”. Obok wymiarów pojawi się impedancja i SWR.
+- 4. Naciśnij „Zapisz i dodaj do listy…”, a potem „Oblicz” w głównym oknie.
+
+## Typy anten
+- GP ćwierćfalowa (λ/4): pionowy promiennik i radiale. Radiale pochylone w dół podnoszą rezystancję w stronę 50 Ω.
+- GP 5/8 fali: promiennik 0,625 długości fali. Nie jest w rezonansie, dlatego wymaga cewki. Przy krótkich radialach
+  największe promieniowanie jest skierowane w górę, a nie na horyzont. Zawsze sprawdź zysk na horyzoncie.
+- Dipol półfalowy: poziomy drut zasilany w środku. „Kąt między ramionami” mniejszy niż 180° daje odwrócone V.
+- J-Pole: półfalowy promiennik z linią dopasowania na dole, bez radiali. „Zasilanie nad zwarciem” to miejsce podłączenia
+  kabla, liczone od dolnego zwarcia.
+- Yagi: od 2 do 6 elementów. Pierwszy to reflektor, drugi promiennik, dalej direktory. Antena promieniuje w stronę
+  azymutu 0°.
+
+## Pola
+- Pasmo, Częstotliwość [MHz]: dla CB kreator przyjmuje 27,2 MHz.
+- Materiał: aluminium, miedź albo bez strat.
+- Ziemia: wolna przestrzeń, rzeczywista (jak MMANA) albo idealna. Wysokość zasilania [m] zapisuje się w pliku, a w programie
+  zmienisz ją później w polu „Wysokość”.
+  W wolnej przestrzeni wysokość nie zmienia wyniku, ale też zapisuje się w pliku. Zadziała, gdy w głównym oknie wybierzesz
+  ziemię i zostawisz „Wysokość” ustawioną na „jak w pliku”. Przy wybranej ziemi kreator stroi antenę na tej wysokości.
+- Średnice podaje się w milimetrach. To średnica, a nie promień, jak w MMANA.
+- Kąt radiali w dół [°]: 0 to radiale poziome.
+- Polaryzacja (tylko Yagi): pionowa lub pozioma.
+- Dostrój wymiary silnikiem (zalecane): bez tego program tylko policzy podane wymiary.
+- Dodaj cewkę w podstawie (5/8 fali): dobiera cewkę, która usuwa reaktancję, i podaje jej uzwojenie.
+
+## Sekcje rur
+Prawdziwy promiennik składa się zwykle z rur wsuwanych jedna w drugą, coraz cieńszych. Średnica zmienia impedancję i długość
+rezonansową, dlatego warto wpisać rury takie, jakie masz. „Sekcja” to odcinek rury o jednej średnicy. To nie to samo co
+segmenty obliczeniowe, na które silnik sam dzieli druty.
+- Sekcje: promiennik, Sekcje: radiale: liczba sekcji od 1 do 10. 1 oznacza jedną rurę na całej długości.
+- Sekcje rur…: okno ze szczegółami i szkicem.
+- Pierwsza średnica [mm]: sekcja 1, najbliżej zasilania. To ta sama wartość co średnica promiennika lub radiali w kreatorze.
+- Sposób „teleskop (ścianka i luz)”: następna średnica = poprzednia − 2 × ścianka − luz. Gdy rura wyszłaby zbyt cienka, program
+  poda największą możliwą liczbę sekcji i potrzebną pierwszą średnicę.
+- Sposób „równomiernie do ostatniej”: podajesz ostatnią średnicę, a pozostałe rozkładają się po równo.
+- Zakładka rur [mm]: jak głęboko cieńsza rura wchodzi w grubszą. Liczy się tylko do listy rur w karcie PDF, a nie do długości anteny.
+- Tabela: na początku sekcje są równej długości. Każdą liczbę możesz zmienić. Zmiana ostatniej długości zmienia długość
+  całego elementu, a zmiana innej długości skraca lub wydłuża ostatnią sekcję, więc suma zostaje taka sama.
+- Przelicz: przywraca wartości automatyczne. Zmiana liczby sekcji lub sposobu też je przywraca, a program o tym pisze.
+
+Dipol: sekcje opisują jedno ramię, od środka, a drugie jest takie samo. Yagi: połowę każdego elementu, a długość ostatniej sekcji
+program liczy dla każdego elementu osobno. J-Pole: część półfalową nad linią, a linia ma średnicę pierwszej sekcji.
+Strojenie zmienia tylko ostatnią sekcję promiennika. Po obliczeniu kreator podaje, o ile zmienią się R i X, gdy ją wydłużysz
+o 10 mm (na pasmach poniżej 3 m: o 1 mm). Skrócenie działa odwrotnie. To pomaga dostroić gotową antenę z analizatorem.
+W pliku .maa każda sekcja jest osobnym drutem, więc MMANA-GAL liczy tę samą antenę. Obejm, śrub i nacięć rur model nie obejmuje.
+
+## Co dokładnie stroi program
+- GP ćwierćfalowa i dipol: długość promiennika, aż X = 0.
+- J-Pole: długość promiennika i miejsce zasilania, aż impedancja będzie równa wartości z pola „SWR względem [Ω]”.
+- Yagi: długość promiennika, aż X = 0. Reflektor i direktory pochodzą z tabeli, a ich długość program przelicza na podaną
+  średnicę tak, żeby zachowały reaktancję. Tabelę wyznaczono w AntenyNEC, szukając dużego zysku przy dobrym tłumieniu
+  z tyłu i rezystancji ok. 20 Ω. Yagi wymaga więc dopasowania.
+- GP 5/8 fali: tylko cewka.
+
+Strojenie używa silnika momwire i gęstego podziału na segmenty. NEC2 przy domyślnych 90 segmentach na falę może podać
+wyraźnie inną impedancję, zwłaszcza dla 5/8 i J-Pole. Kreator pokazuje oba wyniki i radzi, co ustawić.
+
+## Czego kreator nie uwzględnia
+Metalowego masztu i wysięgnika, izolatorów, uchwytów, rur o zmiennej średnicy i izolacji drutu. Dlatego promiennik zrób
+dłuższy i dostrój go na miejscu.
+- Wymiary startowe: przycisk przywraca wymiary wyliczone z częstotliwości.
+- Policz: w trakcie liczenia zmienia się w „Przerwij”.
+
+
+# Wymiary i strojenie
+
+Przycisk „Wymiary…” pod listą anten albo menu Antena > „Wymiary i strojenie…”. Okno dotyczy anteny zaznaczonej
+na liście. Możesz zmienić długości i promienie drutów, cewki, kondensatory oraz skalę całej anteny.
+
+Plik na dysku pozostaje bez zmian. Zmiany działają tylko w programie i znikają po jego zamknięciu, chyba że
+zapiszesz antenę do nowego pliku. Zmieniona antena ma na liście i w legendzie dopisek [zm.], a karta „Dane
+i uwagi” wymienia każdą zmianę: było → jest. Po zmianie naciśnij „Oblicz”.
+
+## Tabela elementów
+
+- Element: rodzaj drutu i jego numery z pliku, licząc od 1. Dalej są cewki i kondensatory, na końcu skala.
+- Teraz: wymiary, które zostaną policzone. W pliku: wymiary z pliku. Zmienione wiersze są czerwone.
+- r oznacza promień, a nie średnicę. Rura 30 mm ma promień 15 mm.
+- „Jednakowe druty zmieniaj razem”: druty o tej samej długości, promieniu i nachyleniu są jednym
+  wierszem, np. wszystkie radiale. Wyłącz, żeby zmieniać każdy drut osobno.
+
+## Zaznaczony element
+
+Wpisz liczbę i naciśnij Enter albo wybierz inny element. Strzałki ▼ ▲ zmieniają pierwsze pole o wartość z pola
+„Krok”. Wpisanie wartości z pliku usuwa zmianę.
+
+- Długość [m]: długość tego drutu, a nie całej anteny. Promiennik złożony z kilku drutów ma kilka wierszy.
+- Promień [mm]: nie dotyczy rur stopniowanych z MMANA i izolatorów.
+- L [µH], C [pF], Dobroć Q, R [Ω], X [Ω]: cewka, kondensator lub impedancja włączona w drut.
+  Gdy zmienisz L cewki opisanej w pliku przez L i R, opór R zostaje. Popraw go, jeśli dobroć ma być ta sama.
+- Skala: mnoży wszystkie odległości od punktu zasilania. Promienie, cewki i linie zostają bez zmian.
+  Nad ziemią skaluje się też wysokość z pliku. Drut zmieniony osobno zachowuje wpisaną długość.
+
+## Który koniec drutu się przesuwa
+
+Drut zachowuje kierunek. Strona ze źródłem stoi w miejscu, a druga odsuwa się razem ze wszystkim, co jest do niej
+przyłączone. Dlatego wydłużenie dolnego piętra anteny kolinearnej podnosi górne piętro. Gdy źródła po żadnej
+stronie nie ma, stoi strona uziemiona, a potem dłuższa. Dipol ze źródłem w środku i element Yagi zmieniają się
+jednakowo po obu stronach.
+
+Drutu w zamkniętej pętli nie da się zmienić osobno, bo pętla by się rozerwała. Użyj skali.
+W modelach mających ponad 600 drutów można zmienić tylko skalę, cewki i kondensatory.
+Długości linii zasilających zapisanych w modelu .nec lub .ez nie zmieniają się razem z drutami.
+
+## Strojenie: program sam szuka wymiaru
+
+Program sam szuka wartości zaznaczonego elementu:
+1. Zaznacz element w tabeli i wybierz w polu „Zmieniaj”, co program ma zmieniać.
+2. Podaj zakres „od” i „do”. Program proponuje 15 % w dół i w górę.
+3. Wybierz „Cel”: „X = 0 (rezonans)” albo „najmniejszy SWR” względem impedancji z pola „SWR względem [Ω]”.
+4. Naciśnij „Stroj”. Ten sam przycisk przerywa strojenie.
+
+Strojenie dotyczy jednej częstotliwości, tej z pola „Częstotliwość [MHz]” albo z pliku. Wynik jest zaokrąglony
+do 1 mm, 0,001 µH lub 0,1 pF, a podany SWR policzono dla tej zaokrąglonej wartości.
+
+- Gdy reaktancja w zakresie nie przechodzi przez zero, program niczego nie zmienia i podaje najbliższy wariant.
+- Gdy wynik leży na granicy zakresu, poszerz zakres.
+- „Kontrola na 3× gęstszym podziale” to impedancja tej samej, nastrojonej anteny policzona dokładniej. Jeśli mocno się
+  różni, wymiar jest przybliżony. Zwiększ „Segmentów na falę (.maa)” do 200–400 albo wybierz momwire i nastrój
+  jeszcze raz. Dla plików .nec i .ez wybierz podział „automatycznie”, naciśnij „Oblicz” i nastrój ponownie.
+  Przykład: promiennik 5/8 z pliku 02 ma po strojeniu w NEC2 6,83 m przy podziale 90 i 6,94 m przy 270, a w momwire 6,92–6,93 m. Zwykle dotyczy to anten, w których źródło lub cewka leży na bardzo krótkim drucie.
+- Przy silniku „oba (porównanie)” stroi NEC2. Przy rurach o różnych średnicach wybierz momwire.
+- Rezonans to X = 0. Nie oznacza jeszcze SWR równego 1, bo rezystancja może być inna niż 50 Ω.
+- Wymiar jest tak dokładny jak model. Zostaw zapas długości i dostrój prawdziwą antenę analizatorem.
+
+## Przyciski okna
+
+- Przywróć element, Przywróć wszystko: wymiary z pliku.
+- Kopia do porównania: dodaje na listę drugą taką samą antenę ze zmianami i wysokością. Zmieniaj kopię, a na
+  wykresie zobaczysz oba warianty.
+- Zapisz .maa…: nowy plik MMANA ze zmianami. Działa dla anten z plików .maa. Pozostałe linie pliku przechodzą bez zmian.
+  Pliku źródłowego nie nadpisze. Antenę z .nec lub .ez zapisz przez menu Plik jako .nec.
+
+
+# Kabel zasilający
+
+Przycisk „Kabel…” na kartach „SWR” i „Wykres Smitha” albo menu Antena > „Kabel zasilający…”. Program przelicza
+impedancję anteny na drugi koniec kabla, czyli na to, co pokaże miernik przy nadajniku. Działa od razu, bez
+ponownego liczenia. Kabel jest jeden, wspólny dla wszystkich anten. Pusta długość oznacza brak kabla.
+To samo robi przycisk „Bez kabla”.
+
+## Dane kabla
+
+- Kabel: typ z listy albo „własny”. Dane typów pochodzą z kart producentów. Program podaje je obok.
+  Na liście są: RG-58 C/U (Belden 8262), RG-213/U (Belden 8267), H-155 (Belden), Aircell 7 i Ecoflex 10
+  (SSB-Electronic), LMR-400 (Times Microwave). Dopasowanie do kart katalogowych: do 6 %.
+- Szukaj na liście: wpisz część nazwy, np. 213 albo LMR. Lista „Kabel” pokaże tylko pasujące typy.
+- Długość [m]: długość rzeczywista, zmierzona miarką.
+- Impedancja [Ω], Współczynnik skrócenia, Tłumienie [dB/100 m] przy [MHz]: do zmiany po wybraniu „własny”.
+  Dla innych częstotliwości program przelicza tłumienie. Dla kabla „własny” przyjmuje, że rośnie jak pierwiastek z częstotliwości.
+
+- K0, K1, K2: współczynniki strat kabli z programu SimNEC, w dB na 100 stóp (30,48 m), dla częstotliwości
+  w MHz. Własne wpiszesz po wybraniu „własny (K0, K1, K2)”. Wartości z kart w dB/100 m podziel przez 3,28.
+
+## Współczynniki K0, K1, K2
+
+Strata kabla ma trzy przyczyny i każda rośnie inaczej z częstotliwością f:
+- K0: opór przewodów dla prądu stałego. Liczy się tylko na niskich częstotliwościach.
+- K1: naskórkowość, czyli prąd płynący cienką warstwą. Rośnie jak pierwiastek z f i na KF jest najważniejsza.
+- K2: straty w izolacji. Rosną proporcjonalnie do f i liczą się na UKF i wyżej.
+
+Dla typowych kabli K1·√f + K2·f daje prawie dokładną stratę w dB na 100 stóp. Program liczy pełnym modelem, tak
+samo jak SimNEC: uwzględnia też K0, zmianę impedancji kabla i skrócenia z częstotliwością.
+
+## Kable z SimNEC i ich wiarygodność
+
+Na liście są 153 pozycje z SimNEC 5.6. Dopisek KN5L albo AC6LA to autor danych. Ten sam kabel ma czasem
+dwie pozycje: przy 27 MHz różnią się one zwykle o 1–5 %, najwięcej o 8 %, a przy 1,8 MHz nawet o połowę. Pod danymi kabla program
+pisze, co o nich wiadomo:
+- „Sprawdzono z kartą producenta”: 14 pozycji zgodnych z kartą do 7 %.
+- „Danych nie sprawdzono z kartą producenta”: większość listy. Nie oznacza to, że są błędne.
+- „Dane są ważne od … MHz”: poniżej tej częstotliwości baza nie ma danych.
+- „Duża część straty pochodzi od K0”: wynik na tej częstotliwości jest mniej pewny.
+- „Dane wątpliwe”: CommScope 830BM i Wireman CQ113 mają współczynniki, które wyglądają na pomyłkę.
+Belden H1000 nie występuje w SimNEC, a Belden nie podaje K0, K1 i K2. Program wyznacza je z karty: K0 z oporu przewodów,
+K1 i K2 z tabeli tłumienia. „Belden H1000” to odmiany C0, C1, CH i LW (z PVC, PE lub bezhalogenową osłoną, elektrycznie jednakowe), a „Belden H1000B”
+to H1000C3 z oplotem 85 %. Kabla promieniującego H1000C2 nie ma na liście, bo ma ok. 1,6 raza większą stratę.
+W HyperFlex 10 poprawiono skrócenie z 0,66 na 0,87 według karty producenta. Pozycje „ice/snow” to linia oblodzona,
+a „Ideal” to linia bez strat.
+
+Kabel stary, zawilgocony lub tani tłumi więcej, niż podaje katalog. Strat we wtykach program nie dolicza.
+
+## Tabela strat
+
+- SWR ant. i SWR nad.: SWR przy antenie i przy nadajniku. Przy nadajniku jest zwykle mniejszy, bo kabel tłumi falę odbitą.
+  Niski SWR na mierniku w domu nie dowodzi więc, że antena jest dopasowana.
+- strata: cała strata w kablu przy tej antenie. „w tym od SWR”: część, która wynika z niedopasowania.
+- w antenie: moc, która dociera do anteny. Moc nadajnika bierze się z karty „Prądy”. Zakłada się, że nadajnik
+  oddaje ją w całości, np. dzięki skrzynce antenowej.
+
+Zysk i charakterystyki w programie nie obejmują straty w kablu. Odejmij ją sam: 6 dBi i strata 2 dB to
+4 dBi. Program zakłada też, że na zewnątrz ekranu nie płynie prąd, czyli że przy antenie jest skuteczny dławik.
+
+## Pokaż: przy antenie albo przy nadajniku
+
+Pole „Pokaż” na kartach „SWR” i „Wykres Smitha”:
+- „przy antenie”: SWR i impedancja na zaciskach anteny. Tak było we wcześniejszych wersjach.
+- „przy nadajniku (za kablem)”: to samo po przejściu przez kabel. Tytuł wykresu podaje wtedy typ i długość kabla.
+
+Wybór działa też na ramkę przy kursorze i zapis CSV (kolumny „miejsce” i „kabel” na końcu wiersza). Kolumna SWR na
+liście anten zawsze dotyczy zacisków anteny.
+
+## Pomiar zrobiony przez kabel
+
+Jeśli mierzysz antenę z domu, zaznacz „Pomiary .s1p zrobiono przez ten kabel, przy nadajniku”. Program odejmie
+kabel i pokaże impedancję na zaciskach anteny. Ustawienie dotyczy wszystkich wczytanych pomiarów.
+Wynik jest wrażliwy na długość i skrócenie kabla: przy 27 MHz błąd 10 cm obraca punkt na wykresie Smitha
+o ok. 10°. Pewniejsza jest kalibracja analizatora na końcu kabla. Wtedy tego pola nie zaznaczaj.
+
+
+# Dopasowanie
+
+Okno „Dopasowanie…” (menu Antena albo karta „SWR”) pokazuje, jak doprowadzić antenę do impedancji z pola „SWR względem [Ω]”,
+zwykle 50 Ω. Najpierw naciśnij „Oblicz”. Bierze impedancję z tabeli, czyli na zaciskach anteny, a nie za kablem.
+
+## Układy
+- bez dopasowania: antena podłączona wprost, do porównania.
+- cewka lub kondensator w szereg: usuwa reaktancję. Wystarcza, gdy rezystancja jest bliska 50 Ω.
+- układ L: dwa elementy, z których jeden leży w szereg, a drugi równolegle. Dopasowuje dokładnie na jednej częstotliwości.
+  Nazwa mówi, który element jest bliżej anteny.
+- odcinek λ/4: ćwierć fali innego kabla. „2 × 75 Ω równolegle” to dwa jednakowe kable połączone na obu końcach, razem 37,5 Ω.
+- odcinek kabla 50 Ω przy antenie, potem λ/4: pierwszy odcinek usuwa reaktancję, drugi zmienia rezystancję.
+  Program podaje długości fizyczne, już ze skróceniem kabla.
+
+## Tabela i wykres
+- SWR: na wejściu układu przy częstotliwości obliczeń.
+- Strata [dB]: w cewce o podanej dobroci. Strat w kondensatorach i odcinkach kabla
+  układu dopasowania program nie liczy, więc prawdziwe straty są większe.
+- Pasmo SWR do 2 [MHz]: zakres wokół częstotliwości obliczeń, w którym SWR nie przekracza granicy, i jego szerokość.
+  Znak < lub > oznacza, że pasmo sięga poza policzoną krzywą. Naciśnij wtedy „Policz pasmo”.
+- Pasmo dla SWR do: granica SWR, zwykle 2. Możesz wybrać 1,5 lub 3 albo wpisać inną i nacisnąć Enter.
+- Policz pasmo: program sam poszerza zakres częstotliwości, aż zmieści się całe pasmo zaznaczonego układu, a potem liczy je
+  gęsto (co najmniej 201 punktów). Zakres i liczbę punktów wpisuje na karcie „SWR”.
+- Policz krzywą SWR: liczy zakres i liczbę punktów ustawione na karcie „SWR”.
+- Na wykresie trójkąt pokazuje najmniejszy SWR, a gruba kreska pasmo pracy. Ich wartości są w opisie pod tabelą.
+- Najedź kursorem na wykres: ramka poda częstotliwość, SWR, RL, Rs i Xs bez dopasowania i z dopasowaniem.
+- Pod tabelą są elementy wybranego układu od kabla do anteny, z napięciem i prądem. Moc bierze się z karty „Prądy”.
+
+## Przenieś na kartę SWR
+Dodaje antenę z zaznaczonym układem do kart „SWR” i „Wykres Smitha” oraz do zapisu CSV. Krzywa ma w nazwie „[dop.]”.
+- Elementy zachowują swoje wartości. Gdy potem zmienisz wymiary lub wysokość anteny i policzysz ją ponownie, zobaczysz, co
+  zrobi ten sam, już zbudowany układ. Żeby dobrać nowe elementy, przenieś układ jeszcze raz.
+- Kabel włączony na karcie „SWR” jest liczony za układem dopasowania, od strony nadajnika.
+- Zysk, charakterystyki i tabela anten po lewej dotyczą nadal samej anteny.
+- Na karcie „SWR” wyłącz „Także bez dopasowania”, żeby zostawić tylko krzywą z dopasowaniem. „Usuń dopasowanie” usuwa ją.
+
+## Cewka
+- Dobroć cewki Q: zwykle 100–300 dla cewki powietrznej z grubego drutu.
+- Karkas [mm], Drut cewki [mm], Odstęp zwojów [mm]: program podaje liczbę zwojów, długość uzwojenia i drutu.
+Wzór dotyczy cewki powietrznej na karkasie bez rdzenia. Zgadza się z niezależnym wyliczeniem z pojedynczych zwojów do ok. 0,5 %.
+Nie obejmuje doprowadzeń ani pobliskiego metalu. Przy cewkach poniżej 2 zwojów same przewody dodają dużo, więc cewkę
+dostrój, ściskając lub rozciągając zwoje.
+- Skrócenie kabla: 0,66 dla zwykłego kabla z pełnym polietylenem. Dla spienionego wpisz wartość z karty kabla.
+
+## O czym pamiętać
+- Antenę symetryczną (dipol, Yagi) podłącz przez dławik 1:1. Układ dopasowania włącz między dławikiem a kablem.
+- W Yagi kondensator w szereg można zastąpić krótszym promiennikiem, a cewkę równoległą spinką do włosów (hairpin).
+- Gdy silniki NEC2 i momwire różnią się w impedancji, program ostrzega. Zrób wtedy elementy z zapasem regulacji.
+- Dopasowanie poprawia SWR, ale nie zmienia zysku ani charakterystyki anteny.
+
+
+# Szukanie rezonansów
+
+Okno „Szukanie rezonansów…” (menu Antena) liczy antenę w szerokim zakresie. Pokazuje, na jakich pasmach może pracować
+i gdzie ma rezonans.
+
+- Od [MHz], Do [MHz]: puste pola oznaczają od 0,5 do 3 razy częstotliwość anteny. „Do” może być najwyżej 20 razy większe.
+- Szukaj: zaczyna liczenie, a w jego trakcie zmienia się w „Przerwij”. Trwa to od kilku sekund do kilku minut.
+- Górny wykres to SWR, dolny R i X. Żółte pasy to pasma amatorskie i CB. Pod kursorem widać dokładne liczby.
+- Rezonans szeregowy (zielony trójkąt w dół): X = 0 przy małej rezystancji. Tu zwykle zasila się antenę.
+- Rezonans równoległy (fioletowy trójkąt w górę): X = 0 przy dużej rezystancji, od kilkuset do kilku tysięcy Ω.
+- Najmniejszy SWR: lokalne minimum nie większe niż 3. Jest interpolowane między policzonymi punktami.
+- Użyj tej częstotliwości: wpisuje zaznaczoną wartość do pola „Częstotliwość [MHz]” w głównym oknie.
+
+Program sam zagęszcza punkty tam, gdzie impedancja szybko się zmienia, oraz segmenty na wyższych częstotliwościach. Przy
+dużych modelach zakres jest dzielony na pasy o różnym podziale, więc na ich granicach krzywa może mieć mały skok.
+Cewki i kondensatory liczone są dla każdej częstotliwości osobno. Przy wyborze „oba” silniki okno używa NEC2.
+
+
+# Ustawienia obliczeń
+
+Zmiana tych pól działa dopiero po naciśnięciu „Oblicz”. Dopóki tego nie zrobisz, nad wykresem jest
+żółty pasek, a wykres pokazuje poprzednie warunki. Puste pole oznacza wartość z pliku.
+
+## Częstotliwość [MHz]
+Od 0,1 do 30000. Wpisana wartość dotyczy wszystkich anten. Puste pole: każda antena ma częstotliwość
+ze swojego pliku.
+Lista w tym polu zawiera częstotliwości zapisane w pliku zaznaczonej anteny. Przydaje się dla plików .nec z kilkoma
+częstotliwościami (karta FR): program liczy pierwszą z nich i ostrzega o tym, a z listy wybierzesz inną. Gdy
+charakterystykę w pliku (karta RP) poprzedza osobna karta FR, program bierze częstotliwość z tej karty.
+
+## Ziemia
+- jak w pliku: to, co zapisano w modelu.
+- wolna przestrzeń: bez ziemi. Najprostsze przybliżenie anteny na wysokiej górze. Tylko tu widać
+  kąty ujemne, czyli promieniowanie w dół.
+- idealna: ziemia doskonale przewodząca. Zysk bywa do 6 dB większy, bo dodaje się fala odbita.
+- rzeczywista (jak MMANA): prądy i impedancja liczone nad idealną ziemią, a charakterystyka nad
+  prawdziwym gruntem. Tak samo liczy MMANA-GAL.
+- rzeczywista (Sommerfeld): grunt uwzględniony także w prądach i impedancji. Najdokładniejsza,
+  zwłaszcza nisko nad ziemią. Odpowiada ustawieniu High Accuracy w EZNEC i GN 2 w NEC.
+
+Wyników z różnych rodzajów ziemi nie porównuj ze sobą. Program pisze pod wykresem ostrzeżenie, gdy
+anteny liczono w różnych warunkach.
+
+## Grunt εr i Grunt σ [mS/m]
+Stała dielektryczna (1–100) i przewodność gruntu. Działają tylko dla ziemi rzeczywistej. Plik .maa nie
+podaje gruntu, więc program przyjmuje εr 13 i σ 5 mS/m, czyli grunt średni. Wartości przybliżone:
+
+    rodzaj gruntu            εr      σ [mS/m]
+    woda morska              80      5000
+    żyzna, wilgotna ziemia   20      30
+    grunt średni             13      5
+    grunt suchy, skalisty    5       1–2
+
+## Wysokość
+Lista w oknie głównym ustawia wysokość wspólną dla wszystkich anten. Liczbę wpisz obok, w metrach.
+- jak w pliku: wysokość z modelu.
+- podnieś (− opuść) o [m]: przesuwa antenę względem wysokości z pliku. Liczba ujemna opuszcza, np. −1,5.
+- czubek na [m]: najwyższy punkt każdej anteny jest na tej wysokości.
+- punkt zasilania na [m]: miejsce podłączenia kabla każdej anteny jest na tej wysokości.
+- najniższy punkt na [m]: najniższy drut, np. końce radiali, jest na tej wysokości.
+
+Antena przesuwa się w całości, w pionie. Jej kształt i wymiary się nie zmieniają, a plik na dysku pozostaje bez zmian.
+Wysokość liczona jest od ziemi. W wolnej przestrzeni nie ma znaczenia. Drutów pod ziemią program nie policzy.
+
+## Osobno: wysokość każdej anteny
+Przycisk „Osobno…” obok pola „Wysokość” otwiera okno „Wysokości anten” z wierszem dla każdej anteny. Okno można
+zostawić otwarte podczas pracy z programem.
+- Sposób: „wspólna (okno główne)” albo jeden z pięciu sposobów opisanych wyżej, tylko dla tej anteny. Po zmianie
+  sposobu antena zostaje tam, gdzie była. Dopiero wpisana liczba ją przesuwa.
+- Wartość [m]: wysokość albo przesunięcie, zależnie od sposobu.
+- ▼ i ▲: opuszczają i podnoszą jedną antenę o „Krok ▲▼ [m]”. Antena „wspólna” dostaje wtedy własną wysokość.
+- Najniższy punkt, Zasilanie, Czubek: wysokości wynikające z ustawienia, widoczne jeszcze przed obliczeniem.
+  Czerwona liczba oznacza punkt pod ziemią, a szara wolną przestrzeń, gdzie wysokość nie działa.
+- Wszystkie: wspólna: usuwa własne wysokości wszystkich anten.
+- Oblicz: to samo co „Oblicz” w oknie głównym. Bez tego wykresy pokazują poprzednie wysokości, o czym mówi żółty
+  pasek.
+
+Przycisk w oknie głównym pokazuje, ile anten ma własną wysokość, np. „Osobno: 2”. Zmiana wspólnego pola nie rusza
+tych anten. Ustawienia działają do zamknięcia programu.
+
+Przykład: trzy anteny z zasilaniem na 10, 12 i 15 m. Naciśnij „Osobno…”, w każdym wierszu wybierz „punkt zasilania
+na [m]”, wpisz 10, 12 i 15, potem „Oblicz”.
+
+Tę samą antenę na kilku wysokościach porównasz, dodając ten sam plik kilka razy. Kolejne kopie dostają numer, np.
+„(2)”.
+
+## Który sposób wybrać
+- Punkt zasilania: gdy anteny mają stanąć na tym samym maszcie. Tak najlepiej porównać anteny o różnej długości.
+- Czubek: gdy ogranicza Cię całkowita wysokość, np. przepisy.
+- Najniższy punkt: gdy liczy się bezpieczny odstęp radiali od ziemi lub dachu.
+Przy równych czubkach dłuższa antena ma niżej zasilanie, więc wynik porównania zależy od wybranego sposobu.
+
+## Skąd program zna punkt zasilania
+- Źródło na styku drutów, np. promiennika z radialami: miejsce styku.
+- Źródło w środku drutu, np. dipola: środek segmentu ze źródłem.
+- Pionowa stojąca na ziemi, zasilana u dołu: poziom ziemi.
+- Źródło podłączone linią lub siecią (EZNEC): miejsce, w którym linia łączy się z drutem.
+- Kilka źródeł: pierwsze z listy „ŹRÓDŁA” na karcie „Dane i uwagi”.
+W niektórych plikach zasilanie jest w krótkim odcinku nad radialami. Wysokość dotyczy wtedy środka tego odcinka.
+Gdy model nie ma źródła, tego sposobu nie da się użyć i program to napisze.
+
+## Segmentów na falę (.maa)
+NEC dzieli każdy drut na krótkie odcinki, czyli segmenty. Pole dotyczy tylko plików .maa. Pliki .nec
+i .ez mają własny podział. Zmienia go tylko wybór „automatycznie”.
+- Liczba od 10 do 400: drut o długości jednej fali dostaje tyle równych segmentów. Domyślnie 90.
+- jak MMANA: podział według ustawień DM1, DM2, SC i EC z pliku, gęstszy przy końcach drutów.
+  Przydatny do porównań z MMANA-GAL.
+
+Więcej segmentów zwykle daje dokładniejszy wynik, ale obliczenia trwają dłużej. Segment nie powinien
+być krótszy od promienia drutu. Program wtedy ostrzega.
+
+## Podział „automatycznie”
+Wybierz go w polu „Segmentów na falę (.maa)”, gdy zależy Ci na impedancji i SWR. Działa dla wszystkich
+formatów, także .nec i .ez. Obliczenia trwają kilka razy dłużej, dla dużych modeli minutę lub więcej.
+
+Program liczy antenę przy kilku podziałach: 60, 90, 135, 200 i 300 segmentów na falę dla .maa, a dla
+.nec i .ez podział z pliku oraz 3 i 5 razy gęstszy. Kończy wcześniej, gdy wynik przestaje się zmieniać,
+segmenty byłyby krótsze niż 2 promienie drutu albo model miałby ponad 2600 segmentów (1500 dla momwire).
+
+Samo zagęszczanie nie wystarcza, bo w wielu antenach impedancja zmienia się dalej i nigdy się nie
+ustala. Dlatego program wybiera podział, dla którego test średniego zysku (AGT) jest najbliższy 1. Moc
+oddana przez źródło zgadza się wtedy najlepiej z mocą wypromieniowaną.
+
+Karta „Dane i uwagi” podaje zakres R, X i SWR oraz wyniki wszystkich podziałów. Zakres obejmuje wybrany
+podział i dwa sąsiednie. Traktuj go tak:
+- Wąski zakres: podział na segmenty nie psuje wyniku.
+- Szeroki zakres: nie projektuj dopasowania na tej impedancji, zmierz antenę.
+- Zakres nie obejmuje innych błędów: nieskorygowanych skoków średnicy, złych wymiarów, kabla i otoczenia.
+  To oszacowanie, a nie gwarancja.
+
+Geometria, SWR, prądy i zapis .nec używają wybranego podziału.
+
+
+## Silnik obliczeń
+Silnik to część programu, która liczy prądy w drutach. Do wyboru:
+- NEC2: domyślny. Ten sam rodzaj obliczeń co w 4nec2 i EZNEC, szybki i znany od lat.
+- momwire: nowszy silnik na licencji MIT. Prąd opisuje krzywą, a nie osobno w każdym segmencie, i liczy
+  skoki średnicy rur wprost, bez korekcji.
+- oba (porównanie): każda antena liczona jest dwa razy, a wykresy pokazują oba wyniki.
+
+Który wybrać:
+
+    Antena                                          Silnik
+    zwykłe druty o jednej średnicy                  NEC2 (momwire da prawie to samo)
+    rury o różnych średnicach                       momwire
+    drut dotykający ziemi „Sommerfeld”              momwire
+    porównanie z 4nec2 lub EZNEC                    NEC2
+    bardzo duży model, wiele punktów SWR nad ziemią NEC2, bo jest szybszy
+    ważna decyzja, np. wymiary dopasowania          oba (porównanie), potem pomiar
+
+W testach z rurami o różnych średnicach momwire zgadzał się z MMANA do kilku procent, a NEC2 różnił się
+nawet dwukrotnie. To porównanie programów, a nie pomiar prawdziwej anteny: nie dowodzi, który wynik jest bliższy prawdy.
+
+Jak czytać wynik „oba (porównanie)”:
+- Linia ciągła to NEC2, a kreski w ciemniejszym kolorze to momwire. W legendzie i w ramce kursora wynik
+  momwire ma przedrostek „mw:”.
+- Tabela pod listą anten pokazuje wynik NEC2.
+- Karta „Dane i uwagi” ma część PORÓWNANIE SILNIKÓW: zysk, kąt, AGT, SWR, impedancja i różnica w procentach.
+- Różnica do 5%: silniki są zgodne. Większa: SWR jest niepewny i nie należy na nim projektować dopasowania.
+- Zgodność silników nie dowodzi, że model wiernie opisuje prawdziwą antenę.
+
+O czym pamiętać przy momwire:
+- Nad ziemią „Sommerfeld” liczy wolniej, nawet kilkanaście razy. Długie krzywe SWR liczy kilka procesów.
+- Zapisuje pomocnicze tablice na dysku w folderze %LOCALAPPDATA%\momwire. Można go usunąć, odtworzy się sam.
+- To młody projekt jednego autora (metoda momentów z funkcjami sklejanymi, B-spline). Program używa stałej, sprawdzonej wersji 0.110.0.
+- Dla części modeli pokazuje własne uwagi po angielsku. Program podaje je bez zmian.
+
+
+## Popraw zysk testem średniego zysku (AGT)
+Zaznaczone: program dzieli zysk przez współczynnik AGT i usuwa w ten sposób typowy błąd silnika.
+EZNEC i 4nec2 tego nie robią, więc ich zysk może się różnić o kilka dziesiątych dB. Do porównania
+z nimi wyłącz to pole. Na SWR i impedancję ustawienie nie wpływa.
+
+## NEC2: koryguj skoki średnicy rur (Leeson)
+Dotyczy tylko silnika NEC2. Silnik momwire liczy skoki średnicy wprost i pomija to ustawienie.
+NEC2 źle liczy elementy z rur o różnych średnicach, np. Yagi z rur teleskopowych. Program zastępuje
+taki element jednolitym prętem o tym samym rezonansie. Karta „Dane i uwagi” podaje, które druty
+i jak zmieniono.
+- Warunki: element prosty, bez odgałęzień, obie połowy jednakowe, długość do 15 % od rezonansu, a źródło, obciążenie
+  i linia tylko w środku. Dla elementu ćwierćfalowego stojącego na ziemi: tylko przy ziemi.
+- To nie to samo co rozszerzone jądro (karta EK), które dotyczy krótkich segmentów w grubym drucie.
+- Gdy elementu nie da się skorygować, program ostrzega i podaje powód. Impedancja, SWR i przód/tył
+  są wtedy niepewne.
+- Po wyłączeniu wynik jest taki jak w zwykłym NEC2 i w 4nec2.
+
+
+# Ustawienia widoku
+
+Te pola działają od razu, bez ponownego liczenia.
+
+## Pole
+- całkowite: suma obu polaryzacji. Do oceny zysku używaj tego.
+- pionowe (V): tylko składowa pionowa. Ważna, gdy druga stacja ma antenę pionową.
+- poziome (H): tylko składowa pozioma.
+
+## SWR względem [Ω]
+Opór kabla i nadajnika, zwykle 50 Ω. Zmienia SWR i Return Loss w tabeli, na wykresie i w ramce przy
+kursorze. Impedancji anteny nie zmienia.
+
+## Zakres wykresu [dB]
+Od 5 do 100. Ile decybeli poniżej maksimum widać na karcie „Charakterystyki”. Mały zakres powiększa
+różnice, duży pokazuje głębokie zera. Karta „Pion – skala prosta” ma własną skalę.
+
+## Jednostka wykresów
+- dBi: zysk względem teoretycznej anteny izotropowej.
+- dBd: zysk względem dipola półfalowego w wolnej przestrzeni. dBd = dBi − 2,15.
+
+Porównując anteny z katalogów, sprawdź jednostkę. Ta sama antena w dBi ma liczbę o 2,15 większą.
+Także nad ziemią dBd odnosi się do dipola w wolnej przestrzeni.
+
+
+# Kierunek przekroju
+
+Antena promieniuje we wszystkie strony. Płaski wykres pokazuje tylko jeden przekrój, a suwaki
+wybierają, który.
+
+## Azymut
+Strona, w którą patrzysz, jak na mapie: 0° to oś X modelu, 90° oś Y. Zmienia wykres PION. Prawa połowa
+wykresu to wybrany azymut, lewa to kierunek przeciwny.
+
+Antena dookólna (GP, 1/2 fali, 5/8) promieniuje w każdą stronę tak samo, więc wykres się nie zmieni.
+To poprawny wynik. Różnicę zobaczysz dla Yagi, dipola poziomego albo dwóch anten obok siebie.
+
+## Kąt wzniesienia
+Wysokość nad horyzontem: 0° to horyzont, 90° zenit, kąty ujemne to kierunki w dół. Zmienia wykres
+POZIOM. Dla przemiennika na górze ważne są kąty od 0° do kilku stopni w dół.
+
+## Jak ustawić kierunek
+- suwakiem, co 1°
+- wpisem w pole obok i klawiszem Enter, także z ułamkiem
+- kliknięciem wykresu
+
+## Automatycznie: kierunek maksimum każdej anteny
+Każda antena jest pokazana w kierunku własnego maksimum. Te kierunki mogą być różne. Do uczciwego
+porównania w jednym kierunku użyj suwaków. Ruszenie suwaka wyłącza tryb automatyczny.
+
+Linia tekstu pod suwakami mówi, czy anteny są dookólne i która najbardziej zależy od azymutu.
+Przycisk „Co to znaczy?” otwiera ten rozdział.
+
+
+# Karta „Charakterystyki”
+
+- POZIOM: widok z góry, na wybranym kącie wzniesienia.
+- PION: widok z boku, w wybranym azymucie. Nad ziemią widać tylko górną połowę.
+- Kropka: zysk w wybranym kierunku. Ta sama liczba jest w kolumnie „→ dBi”.
+- Linia przerywana: położenie przekroju narysowanego na sąsiednim wykresie.
+- Podpis u góry: częstotliwość, ziemia, grunt i wysokość, dla których policzono wykres.
+- Legenda na dole: nazwa anteny, jej największy zysk i kąt.
+
+Im dalej linia od środka, tym silniejsze promieniowanie. Różnica 3 dB to dwa razy większa moc, 6 dB to
+około jednej działki S, a 10 dB to dziesięć razy większa moc.
+
+## Ramka przy kursorze
+Najedź na wykres. Zobaczysz zysk każdej widocznej anteny w dBi i dBd w kierunku kursora. Kropki pokazują
+odczytane miejsca na krzywych. Ramka leży na sąsiednim wykresie, żeby nie zasłaniać tego, który czytasz.
+- Wartość pochodzi z najbliższego punktu krzywej, co 1° w poziomie. Jest prawdziwa także wtedy, gdy
+  krzywa schodzi poniżej „Zakresu wykresu”. „brak” oznacza, że antena w tę stronę nie promieniuje.
+
+Napis w prawym dolnym rogu podaje położenie samego kursora, a nie zysk anteny.
+
+## Jak czytać etykietę (ramkę) krok po kroku
+Przykład: kursor na wykresie PION, włączone „Automatycznie”.
+
+    wzniesienie 9°               dBi     dBd  azymut
+    Antena A                    3,40    1,25  157,6°
+    Antena B                    3,52    1,37      0°
+
+- „wzniesienie 9°”: kąt nad horyzontem, który wskazujesz kursorem. Jest wspólny dla wszystkich anten.
+  Dopisek „(lewo)” oznacza, że kursor jest na lewej połowie wykresu.
+- Nazwa anteny: w kolorze jej krzywej. Długa nazwa jest skrócona i kończy się znakiem „…”.
+- dBi i dBd: zysk tej anteny w kierunku kursora, a nie jej największy zysk. Największy zysk podaje legenda
+  i kolumna „Maks. dBi” na liście anten. dBd jest zawsze o 2,15 mniejsze niż dBi.
+- azymut: kierunek poziomy, w którym narysowano wykres PION tej anteny. Nie zależy od wysokości kursora,
+  tylko od połowy wykresu: po lewej stronie jest o 180° inny niż po prawej.
+
+Na wykresie POZIOM jest odwrotnie:
+- „azymut 40°” w nagłówku: kierunek poziomy, który wskazujesz kursorem, wspólny dla wszystkich anten.
+- kąt: wzniesienie, dla którego narysowano wykres POZIOM tej anteny.
+
+Ostatnia kolumna mówi więc zawsze o tym, którego kierunku nie widać na czytanym wykresie. Gdy anteny mają
+w niej różne wartości, ich krzywe pokazują różne kierunki.
+
+Nagłówek „azymut maks.” (na wykresie POZIOM „kąt maks.”) pojawia się przy włączonym „Automatycznie: kierunek
+maksimum każdej anteny”. Oznacza, że liczba pod nim to kierunek maksimum tej anteny, a nie miejsce kursora.
+
+## Dlaczego azymut jest dziwny, np. 157,6°
+Przy włączonym „Automatycznie” program sam szuka kierunku, w którym zysk całkowity anteny jest największy,
+i podaje go z dokładnością do 0,1°. Każda antena ma własny kierunek.
+- 0°: maksimum leży na osi X albo antena jest praktycznie dookólna. Jeśli przy kącie maksimum zysk w 0° jest
+  mniejszy od największego o mniej niż ok. 0,1 dB, program wpisuje 0°, żeby nie podawać przypadkowego kąta.
+- Inna wartość: antena promieniuje w tę stronę mocniej niż w 0°, o co najmniej ok. 0,1 dB. Dla Yagi albo dwóch
+  anten obok siebie to zwykły wynik.
+
+Jeśli dziwny azymut ma antena, która powinna być dookólna, sprawdź jej plik. Program policzył to, co w nim
+jest, ale model może nie być symetryczny. Najczęstsze przyczyny:
+- radiale o różnej grubości. W plikach .maa kolumna R to promień, a nie średnica,
+- radiale o różnej długości, nachyleniu albo nierównych odstępach,
+- brakujący radial lub drut dodany z jednej strony.
+
+Najbardziej wrażliwe są radiale o długości bliskiej 1/4 fali, bo pracują blisko rezonansu. Mała różnica
+grubości mocno zmienia wtedy podział prądu między nimi. Prąd w każdym radialu zobaczysz na karcie „Prądy”.
+
+Przykład policzony tym programem: antena 27,5 MHz z ośmioma radialami po 2,75 m, 10 m nad ziemią „jak MMANA”.
+    radiale                          maks. zysk   wzniesienie   azymut
+    cztery o promieniu 5 mm
+    i cztery 15 mm, nie na przemian   3,65 dBi        44,6°     157,6°
+    wszystkie 5 mm                    3,34 dBi         8,6°         0°
+    wszystkie 15 mm                   3,33 dBi         8,6°         0°
+Sama różnica grubości dała różnicę zysku dookoła 1,2 dB, pozornie większy zysk i inny kąt maksimum.
+
+## Dlaczego kąty w legendzie są różne
+Legenda podaje kąt wzniesienia największego zysku. Charakterystyka nad ziemią ma kilka listków. Gdy dwa są
+prawie równe, mała zmiana anteny przenosi maksimum z jednego na drugi i kąt skacze np. z 8,6° na 44,6°.
+Zysk pod niskim kątem mógł się przy tym prawie nie zmienić. Dla łączności dalekich i po ziemi
+porównuj więc zysk pod tym samym niskim kątem, a nie sam największy zysk.
+
+## Jak porównać anteny uczciwie
+- 1. Wyłącz „Automatycznie” i ustaw jeden azymut oraz jeden kąt wzniesienia. Kolumna „azymut” lub „kąt”
+   będzie wtedy taka sama dla wszystkich anten.
+- 2. Ustaw tę samą wysokość w polu „Wysokość”, np. „punkt zasilania na [m]”. Różne warunki program wypisuje nad wykresem
+   po słowie „UWAGA”.
+- 3. Przesuń kursor na ten sam kąt i porównaj kolumnę dBi albo dBd.
+
+
+# Karta „Pion – skala prosta”
+
+Ten sam przekrój pionowy na zwykłych osiach: poziomo kąt nad horyzontem, pionowo zysk. Łatwiej tu
+odczytać małe różnice przy horyzoncie. Szare tło to kąty poniżej horyzontu, widoczne tylko w wolnej
+przestrzeni. Kliknięcie ustawia kąt wzniesienia.
+
+## Ramka przy kursorze
+Najedź na wykres. Ramka podaje kąt oraz zysk każdej widocznej anteny pod tym kątem, w dBi i dBd, dla
+wybranego pola. Ostatnia kolumna to azymut przekroju danej anteny.
+Wyjaśnia ją rozdział „Dlaczego azymut jest dziwny” w opisie karty „Charakterystyki”. Między policzonymi kątami program
+interpoluje. „brak” oznacza teoretyczne zero, a przy ziemi także kąty pod horyzontem.
+
+## Skala
+- Zysk od: dolna granica osi. „auto” obejmuje całe krzywe. Możesz wybrać liczbę z listy albo wpisać własną
+  i nacisnąć Enter. Jednostka jest taka jak na wykresie, dBi lub dBd.
+- Kółko myszy: zmienia dolną granicę. Shift + kółko: przesuwa wykres w górę i w dół.
+- Pokaż całość: wraca do skali automatycznej.
+- „Poza skalą: zera do …”: antena ma w jakimś kierunku teoretyczne zero, głębsze niż 60 dB poniżej
+  maksimum. Skala automatyczna go nie obejmuje, bo reszta wykresu stałaby się nieczytelna. Żeby je
+  zobaczyć, wybierz −125. Wartość −120 oznacza brak promieniowania. W prawdziwej antenie zera są płytsze.
+
+
+# Karta „Geometria”
+
+Rysunek anten w trzech wymiarach.
+
+## Pokaż
+- wszystkie widoczne, obok siebie: każda antena z ☑ na osobnym rysunku, wszystkie w tej samej skali.
+- wszystkie widoczne, razem: anteny na jednym rysunku, w położeniu zapisanym w plikach. Mogą się nakładać.
+- numer i nazwa: jedna wybrana antena. Zaznaczy się też na liście, a kliknięcie innej na liście ją zmieni.
+
+## Oznaczenia
+- czerwona kropka: źródło, czyli miejsce zasilania
+- czarny kwadrat: obciążenie, np. cewka lub kondensator
+- zielony trójkąt: przyłączenie linii lub sieci
+- różowa strzałka: kierunek wybrany suwakami
+
+Obracasz lewym przyciskiem myszy, a powiększasz prawym. Pozostałe rysunki obrócą się tak samo. Tytuł podaje liczbę drutów i segmentów.
+Sprawdź tu, czy model wygląda jak prawdziwa antena. Rysunek pokazuje wymiary z pliku, bez korekcji
+skoków średnicy.
+
+
+## Wysokość na rysunku
+Nad ziemią rysunek pokazuje antenę na wysokości z obecnych ustawień, jeszcze przed naciśnięciem „Oblicz”. Pod
+nazwą są wysokości zasilania i czubka. W wolnej przestrzeni współrzędne są takie jak w pliku.
+
+
+# Karta „SWR”
+
+## Jak policzyć
+- Od [MHz], Do [MHz]: zakres częstotliwości. Puste pola: od 2% poniżej do 2% powyżej częstotliwości
+  obliczeń, dla każdej anteny osobno.
+- Punktów: ile częstotliwości policzyć, od 2 do 1000. Domyślnie 41.
+- Przycisk „Zalecane: 41” podaje zalecaną liczbę punktów dla wpisanego zakresu i wpisuje ją w pole:
+    41   zakres do ok. ±4% (np. 26,2–28,2 MHz)
+    101  zakres do ok. ±10%
+    201  zakres do ok. ±20%
+    401  zakres do ok. ±40%, np. 27–54 MHz
+    1000 zakres jeszcze szerszy
+  Odstęp punktów nie przekracza wtedy 0,2% częstotliwości (poza zakresami tak szerokimi, że brakuje nawet
+  1000 punktów). Na przykładach programu krzywa SWR między punktami myli się wtedy najwyżej o ok. 1%.
+  Więcej punktów nie poprawia dokładności samych obliczeń, tylko zagęszcza krzywą i wydłuża liczenie.
+  Większą liczbę wybierz dla anteny o bardzo wąskim paśmie, gdy krzywa ma ostre załamania.
+- Czas rośnie razem z liczbą punktów. 1000 punktów małej anteny to kilka sekund, a dużej (ponad 400
+  segmentów) nawet kilka minut. Długie krzywe liczy kilka procesów naraz.
+- Korekcja skoków średnicy jest taka sama jak w tabeli, także przy szerokim zakresie.
+- Policz SWR widocznych anten: liczy anteny z ☑ przy ustawionej ziemi, gruncie i wysokości.
+
+## Co jest na wykresie
+- Górny wykres: SWR. Im niżej, tym lepiej, a 1 to dopasowanie idealne.
+- Dolny wykres: linia ciągła to Rs, kreskowana to Xs. Tam, gdzie Xs przechodzi przez zero, antena jest
+  w rezonansie.
+- Małe kropki to policzone częstotliwości, linie tylko je łączą. Kropki znikają powyżej 60 punktów.
+
+## Najmniejszy SWR i pasmo pracy
+Tabela nad wykresem podaje dla każdej krzywej:
+- Min. SWR i „przy MHz”: najmniejszy SWR i jego częstotliwość. To policzony punkt, więc jest dokładny do odstępu punktów.
+  Na wykresie zaznacza go trójkąt.
+- W małym oknie tabela ma dwa wiersze (resztę przewiniesz kółkiem myszy), a wykres nie ma legendy i opisu układu.
+- Rs [Ω], Xs [Ω]: impedancja w tym punkcie.
+- Pasmo [MHz] i Szerokość: zakres wokół tego punktu, w którym SWR nie przekracza granicy. Procent liczy się od środka pasma.
+  Na wykresie zaznacza go gruba kreska. Znak < lub > oznacza, że krzywa kończy się wcześniej niż pasmo, a „(+1)”, że
+  w policzonym zakresie jest jeszcze jedno pasmo.
+Granicę ustawia pole „Pasmo dla SWR do”: 1,5, 2, 3 albo własna liczba i Enter.
+
+Policz pasmo: program liczy widoczne anteny, sam poszerza zakres (najwyżej do ±50%), aż znajdzie oba brzegi, a potem liczy
+to pasmo gęsto. Wynik wpisuje pod przyciskami po lewej, a zakres w pola „Od”, „Do” i „Punktów”. Żeby wrócić do ±2%,
+wyczyść „Od” i „Do”. Gdy SWR przy częstotliwości anteny przekracza granicę, program podaje pasmo wokół najmniejszego SWR
+i ostrzega, że nie obejmuje ono tej częstotliwości. Anteny na różne pasma licz osobno.
+
+Antena z układem dopasowania ma w nazwie „[dop.]”. Dodaje ją przycisk „Przenieś na kartę SWR” w oknie „Dopasowanie…”.
+- Także bez dopasowania: pokazuje obok krzywą samej anteny.
+- Usuń dopasowanie: usuwa z obu kart wszystkie krzywe z dopasowaniem.
+Przy włączonym widoku „przy nadajniku” pasmo obejmuje wpływ kabla. Strata w kablu sztucznie je poszerza.
+
+## Skala SWR
+Program nie ucina krzywej. Duży SWR widać po dobraniu skali.
+- automatyczna: liniowa, gdy górna granica nie przekracza 10, a powyżej logarytmiczna. Dzięki temu
+  widać jednocześnie SWR 1,2 i SWR 500.
+- liniowa: równe odstępy. Dobra do małego SWR.
+- logarytmiczna: równe odstępy oznaczają tyle samo razy więcej. Dobra do dużego SWR.
+
+## SWR do
+Górna granica osi. „auto” dobiera ją tak, żeby zmieściły się całe krzywe. Możesz wybrać liczbę z listy
+albo wpisać własną od 1,05 do 10000 i nacisnąć Enter. Jeśli cała krzywa anteny leży wyżej, program
+wypisze jej nazwę w wierszu „Powyżej skali”.
+
+## Mysz
+    kółko nad SWR              zmienia górną granicę skali
+    kółko nad Rs, Xs           powiększa wokół kursora
+    Shift + kółko              przesuwa wykres w górę i w dół
+    Ctrl + kółko               powiększa zakres częstotliwości
+    dwuklik, „Pokaż całość”    przywraca pełny widok
+
+Powiększenie częstotliwości nie liczy nowych punktów. Żeby zobaczyć szczegóły, wpisz węższy zakres
+„Od” i „Do” i policz ponownie.
+
+## Ramka przy kursorze
+Po najechaniu na górny lub dolny wykres pojawia się ramka z wartościami każdej anteny:
+- MHz: częstotliwość najbliższego policzonego punktu. Program nie zgaduje wartości pomiędzy.
+- SWR: współczynnik fali stojącej. Powyżej 9999 program pokazuje „>9999”.
+- RL [dB]: Return Loss, tłumienie odbicia. Im większe, tym lepiej.
+- Rs [Ω]: część rzeczywista impedancji w punkcie zasilania.
+- Xs [Ω]: część bierna. Dodatnia jest indukcyjna (antena zwykle za długa), ujemna pojemnościowa (zwykle
+  za krótka).
+
+Kreska zamiast SWR i RL oznacza ujemne lub zerowe Rs. Zdarza się to w układach z kilkoma źródłami, gdy
+jedno źródło oddaje moc drugiemu.
+
+## SWR i Return Loss
+    SWR     Return Loss [dB]    moc odbita
+    1,1          26,4             0,2%
+    1,2          20,8             0,8%
+    1,5          14,0             4%
+    2,0           9,5             11%
+    3,0           6,0             25%
+    5,0           3,5             44%
+    10            1,7             67%
+    20            0,9             82%
+
+RL = −20 · log10 |Γ|, gdzie Γ = (Z − Z0) / (Z + Z0). SWR = (1 + |Γ|) / (1 − |Γ|). Z0 to wartość z pola
+„SWR względem [Ω]”.
+
+## Pomiar z analizatora
+Naciśnij „Dodaj pomiar…” i wybierz plik .s1p. Zapisuje go większość analizatorów, np. NanoVNA. Plik .s2p
+też można wczytać, program użyje z niego tylko S11. Naraz zmieści się 4 pomiary.
+- Pomiar jest czarny, szary, bordowy albo granatowy i pojawia się też na wykresie Smitha.
+- Ramka przy kursorze pokazuje go obok wyników obliczeń.
+- Gdy pomiar jest szerszy niż obliczenia, wykres pokazuje zakres obliczeń. Oddal go przez Ctrl + kółko.
+- Karta „Dane i uwagi” podaje różnicę R i X między pomiarem a zaznaczoną anteną.
+- „Usuń pomiar” rozwija listę wczytanych plików. Kliknięcie nazwy usuwa jeden pomiar, a „Wszystkie pomiary”
+  usuwa wszystkie. Znikają z obu kart: „SWR” i „Wykres Smitha”. Pliki na dysku zostają.
+- Przycisk jest szary, gdy nie ma żadnego pomiaru.
+
+Kabel między analizatorem a anteną zmienia R i X, a jego tłumienie zaniża SWR. Skalibruj analizator na
+końcu kabla, przy zaciskach anteny. Inaczej porównuj najwyżej SWR, i to ostrożnie.
+
+## Pionowa kreska
+Pojawia się przy podziale „automatycznie”. Pokazuje, w jakim zakresie może leżeć SWR z powodu samego
+podziału na segmenty. Nie ma jej, gdy model ma nieskorygowany skok średnicy, bo zakres byłby mylący.
+
+## O czym pamiętać
+- Wynik dotyczy punktu zasilania w modelu. Kabla do nadajnika nie ma, chyba że jest w pliku. Straty
+  kabla obniżają SWR mierzony przy nadajniku.
+- Gdy model ma kilka źródeł, SWR dotyczy pierwszego. Pozostałe impedancje są na karcie „Dane i uwagi”.
+- SWR zależy od modelu bardziej niż zysk. Sprawdź go testem zbieżności i traktuj jako przybliżenie.
+  Antenę dostrój pomiarem.
+- Mały SWR nie oznacza dobrej anteny. Sztuczne obciążenie 50 Ω też ma SWR 1.
+
+
+# Karta „Wykres Smitha”
+
+Ten sam wynik co na karcie SWR, pokazany inaczej: każdy punkt wykresu to jedna impedancja. Widać od
+razu, czy do dopasowania brakuje rezystancji, czy przeszkadza reaktancja.
+
+## Jak policzyć
+Pola „Od”, „Do” i „Punktów” są wspólne z kartą SWR. Naciśnij „Policz SWR”. Jeśli SWR już policzono, wykres
+pojawi się od razu.
+
+Przyciski „Dodaj pomiar…” i „Usuń pomiar” działają tak samo jak na karcie SWR. Pomiary są wspólne dla obu kart.
+
+## Jak czytać
+- Środek: dopasowanie idealne, czyli wartość z pola „SWR względem [Ω]”. Im bliżej środka, tym mniejszy SWR.
+- Pozioma oś: czysta rezystancja. Lewy koniec to zwarcie, prawy to przerwa.
+- Górna połowa: reaktancja indukcyjna (Xs dodatnie). Dolna: pojemnościowa (Xs ujemne).
+- Okręgi stykające się po prawej: stałe Rs. Łuki dochodzące do brzegu: stałe Xs. Podpisy są w omach.
+- Okręgi przerywane: SWR 2 i SWR 3.
+- Kwadrat na krzywej: najniższa częstotliwość. Małe kropki: policzone punkty.
+- Miejsce, w którym krzywa przecina poziomą oś, to rezonans.
+
+## Ramka przy kursorze
+Najedź na wykres. Program zaznaczy najbliższy policzony punkt i pokaże po lewej jego wartości:
+- f: częstotliwość
+- SWR i RL: dopasowanie i Return Loss
+- Rs, Xs: impedancja jako połączenie szeregowe
+- Rp, Xp: ta sama impedancja jako połączenie równoległe. Rp = |Z|² / Rs, Xp = |Z|² / Xs
+- Ls: indukcyjność o reaktancji Xs, gdy Xs jest dodatnie. Ls = Xs / (2πf)
+- Cs: pojemność o reaktancji Xs, gdy Xs jest ujemne. Cs = 1 / (2πf · |Xs|)
+
+Zawsze występuje tylko jedna z wartości Ls i Cs. Przy drugiej jest kreska. Obie są ważne tylko dla
+pokazanej częstotliwości. Ls i Cs opisują antenę, a nie element do dopasowania. Żeby skasować
+reaktancję szeregowo, potrzeba elementu przeciwnego: dla Ls kondensatora, a dla Cs cewki o tej samej
+wartości |Xs|.
+
+Napis w prawym dolnym rogu pokazuje Rs, Xs i SWR dokładnie w miejscu kursora, także poza krzywą.
+
+## Mysz
+    kółko                      powiększa wokół kursora
+    dwuklik, „Pokaż całość”    przywraca cały wykres
+
+Punkty z ujemnym Rs leżą poza kołem. Program wypisuje wtedy nazwę anteny nad wykresem.
+
+
+# Karta „Prądy”
+
+Rozkład prądu i napięcia wzdłuż anteny. Pokazuje, która część anteny promieniuje, gdzie płynie największy
+prąd i gdzie występuje wysokie napięcie. Liczy się razem z charakterystyką, po naciśnięciu „Oblicz”.
+
+## Ustawienia
+Działają od razu, bez ponownego liczenia.
+- Widok: „Rysunek anteny” pokazuje prąd na sylwetce anteny, a „Wykres wzdłuż przewodu” zwykły wykres
+  w amperach i woltach.
+- Krzywa: na rysunku anteny „prąd”, „napięcie” albo „prąd i napięcie”.
+- Tabela segmentów: pokazuje tabelę obok rysunku. W wąskim oknie tabela zastępuje rysunek.
+- Pokaż całość: przywraca początkowy obrót, powiększenie i wysokość krzywych.
+- Moc [W]: moc dostarczana do anteny. Domyślnie 100 W, wpisz własną. Każda antena dostaje całą tę moc.
+  Prąd i napięcie rosną z pierwiastkiem mocy: 4 razy większa moc to 2 razy większy prąd.
+- Wartości: „skuteczne” pokazuje zwykły miernik i z nich liczy się moc. „szczytowe” są 1,41 raza większe
+  i to one decydują o przebiciu izolacji. Przy modulacji SSB lub AM wpisz moc szczytową PEP.
+- Antena: „wszystkie widoczne” albo jedna z listy.
+- Przewód: dla jednej anteny całość albo wybrany przewód, np. radial lub maszt. Całość to na rysunku
+  „cała antena (promienniki i przeciwwagi)”, a na wykresie wzdłuż przewodu tylko „promienniki”. Program łączy druty
+  w ciągły przewód, a na rozgałęzieniu idzie dalej tylko na wprost.
+
+Promiennik to przewód, do którego podłączono źródło lub linię zasilającą. Gdy antena ma ich kilka, drugi
+jest rysowany kreskami, a trzeci kropkami.
+
+## Rysunek anteny
+Czarne linie to druty anteny, razem z przeciwwagami. Krzywa jest odsunięta od drutu tym dalej, im większy
+płynie w tym miejscu prąd.
+- Linia ciągła z wypełnieniem: prąd. Kreski: napięcie. Każda wielkość ma własną skalę, wspólną dla
+  wszystkich pokazanych anten. Liczby na rysunku podają największy prąd i największe napięcie.
+- Strona drutu pokazuje fazę. Tam, gdzie krzywa przechodzi na drugą stronę, prąd płynie w kierunku
+  przeciwnym niż w miejscu największego prądu (różnica fazy ponad 90°). Tak widać np. dolny odcinek
+  anteny 5/8 fali, który osłabia promieniowanie. Dla napięcia odniesieniem jest miejsce największego napięcia.
+- Kierunek prądu liczy się wzdłuż przewodu od dolnego końca do górnego, a w przewodach poziomych w stronę
+  rosnących X lub Y. Dlatego w dwóch poziomych przeciwwagach po obu stronach masztu krzywe leżą po
+  przeciwnych stronach: prądy płyną tam w przeciwne strony i ich promieniowanie się znosi.
+- Czerwona kropka: zasilanie. Czarny kwadrat: cewka, kondensator lub inne obciążenie.
+- Przerwa w krzywej to miejsce zmiany fazy między dwoma segmentami.
+- Drut widziany dokładnie od czoła nie ma krzywej. Obróć wtedy rysunek.
+
+Obsługa myszą:
+- przeciągnięcie lewym przyciskiem: obrót,
+- kółko: powiększenie w miejscu kursora,
+- Shift + kółko: wysokość krzywych, przydatne przy słabych prądach w przeciwwagach,
+- najechanie na drut lub krzywą: numer drutu i segmentu, prąd, napięcie, fazy, położenie i wysokość,
+- kliknięcie: zaznacza segment na rysunku i w tabeli,
+- dwuklik: widok początkowy.
+
+## Tabela segmentów
+Silnik dzieli każdy drut na segmenty i liczy prąd w środku każdego z nich. Tabela pokazuje je wszystkie dla
+jednej anteny: tej zaznaczonej na liście po lewej.
+- Drut / segment: numer drutu w pliku i numer segmentu w tym drucie. „● zas.” oznacza segment zasilania.
+- Poł. [m]: odległość środka segmentu od początku przewodu.
+- I [A], Faza I: prąd i jego faza.
+- U [V], Faza U: napięcie i jego faza.
+- Pogrubiony wiersz to nazwa przewodu i jego największy prąd oraz największe napięcie.
+
+Kliknięty wiersz zaznacza się na rysunku żółtą kropką. Ctrl+A zaznacza wszystkie wiersze, a Ctrl+C kopiuje
+zaznaczone, np. do Excela. Wszystkie anteny naraz zapiszesz przez „Zapisz dane wykresu CSV…”.
+
+Jeden wiersz tabeli to jeden segment z obliczeń. Program niczego między segmentami nie zgaduje. Gęstszy
+podział daje więcej wierszy.
+
+## Wykres wzdłuż przewodu
+- Górny: prąd w amperach. Czerwona kropka to miejsce zasilania.
+- Dolny: napięcie w woltach.
+- Oś pozioma: odległość wzdłuż przewodu od jego dolnego końca. Dla pętli jest to droga dookoła.
+
+Prąd na wolnym końcu drutu spada do zera, a napięcie jest tam duże. Krzywa kończy się w środku ostatniego
+segmentu, dlatego nie dochodzi do samego zera.
+
+## Ramka przy kursorze
+Najedź na wykres. Dla najbliższego segmentu każdego przewodu zobaczysz położenie, prąd I, napięcie U i ich
+fazy. Faza 0° to prąd pierwszego źródła. Części anteny z prądem w tej samej fazie wzmacniają się wzajemnie
+prostopadle do drutu. Liczba po nazwie to numer promiennika.
+
+## Co to za napięcie
+To potencjał powierzchni drutu względem otoczenia, a przy ziemi względem ziemi. Program liczy go z ładunków,
+które podaje silnik NEC2.
+- Używaj go do oceny izolatorów i zagrożenia porażeniem oraz do szukania miejsc wysokiego napięcia.
+- To nie jest napięcie zasilania. Napięcie i prąd źródła są na karcie „Dane i uwagi”.
+- Przy źródle i cewce napięcie zmienia się skokiem na długości jednego segmentu.
+- Dla dużych odległości napięcie między dwoma punktami anteny zależy od drogi pomiaru, więc zwykły
+  woltomierz z długimi przewodami pokaże inną wartość.
+- Nad ziemią rzeczywistą (Sommerfeld) ładunek odbity w gruncie jest liczony w przybliżeniu. Dla drutów tuż
+  nad gruntem napięcie jest tylko orientacyjne. Prądu to nie dotyczy.
+- Ostre końce, zanieczyszczenia i wilgoć obniżają wytrzymałość izolacji. Zostaw duży zapas.
+
+## Cewki i kondensatory
+Karta „Dane i uwagi” podaje dla każdego obciążenia napięcie, prąd i traconą moc przy wpisanej mocy. Dzięki
+temu dobierzesz kondensator o wystarczającym napięciu i cewkę, która się nie przegrzeje.
+
+
+# Karta „Dane i uwagi”
+
+Najważniejsza karta do oceny wyniku. Dotyczy anteny zaznaczonej na liście.
+- OSTRZEŻENIA: co pominięto lub zmieniono przy odczycie pliku.
+- BŁĄD OBLICZEŃ: dlaczego silnik nie policzył anteny.
+- WYNIK: warunki, zysk, kąty, przód/tył lub dookólność, najwyższy punkt i impedancja każdego źródła.
+- R × AGT: szacunek rezystancji z bilansu mocy. Zwykle mniej zależy od podziału na segmenty niż samo
+  R. Reaktancji nie poprawia. Jest tylko dla jednego źródła bez linii i sieci. SWR w tabeli i na
+  wykresie liczony jest bez tej poprawki.
+- Straty w drutach i obciążeniach: są już odjęte od zysku. Obejmują też cewki i kondensatory wpisane w modelu z dobrocią Q lub R.
+- Test średniego zysku: wartość AGT, najlepiej bliska 1.
+- Siatka kątów: co ile stopni policzono charakterystykę.
+- Straty w liniach i sieciach: tylko gdy model je zawiera.
+- Skoki średnicy: co skorygowano.
+- Wiersze z wykrzyknikiem: ostrzeżenia o wyniku. Czytaj je zawsze.
+- WYNIK NIEKOMPLETNY: części pliku, których program nie umie uwzględnić.
+- OCENA WYNIKU: osobno odczyt pliku, test średniego zysku, zbieżność, zgodność silników i pomiar. Program celowo
+  nie daje jednej oceny ogólnej, bo np. zysk może być dobry, a impedancja zła.
+- KONTROLA OBLICZEŃ: wersje programu i silnika, suma SHA-256 pliku, długości segmentów, użyta korekcja, warunki testu
+  średniego zysku i to, na co wpływa grunt. Te dane pozwalają powtórzyć obliczenie.
+- PRĄDY I NAPIĘCIA: źródła i obciążenia przy mocy wpisanej na karcie „Prądy”, z mocą strat.
+- PORÓWNANIE SILNIKÓW: wyniki NEC2 i momwire obok siebie, gdy wybrano „oba (porównanie)”.
+- TEST ZBIEŻNOŚCI: wynik testu z menu Dokładność, osobno dla każdego silnika.
+- Punkt zasilania, najniższy i najwyższy punkt anteny: wysokości, dla których policzono wynik.
+- UWAGI: informacje o odczycie, które nie są problemem.
+- ŹRÓDŁA, OBCIĄŻENIA, LINIE I SIECI, DRUTY: zawartość modelu. Współrzędne w metrach, promień w mm.
+
+Przód/tył to różnica zysku między kierunkiem maksimum a przeciwnym azymutem przy tym samym kącie.
+
+## Zapis tej karty
+Menu Plik > „Zapisz dane i uwagi do pliku TXT…” zapisuje całą treść karty dla zaznaczonej anteny.
+
+## Długość segmentu względem grubości drutu
+Dokumentacja NEC2 zaleca, by segment był dłuższy niż ok. 8 promieni drutu, chyba że plik włącza rozszerzone jądro
+(karta EK). Program podaje najkrótszy segment i liczbę segmentów poniżej tej granicy.
+W próbach z prostym dipolem z jednej rury nawet segmenty długości 1 promienia zmieniały impedancję tylko o ok. 3 %, a karta EK
+prawie nic nie poprawiała w antenach z przykładów. Dlatego program EK sam nie włącza, a ostrzega dopiero poniżej 1 promienia.
+
+
+# Pasek narzędzi pod wykresem
+
+- Domek: powrót do pierwszego widoku. Na karcie SWR wygodniejszy jest przycisk „Pokaż całość”.
+- Strzałki: poprzedni i następny widok.
+- Krzyżyk ze strzałkami: przesuwanie wykresu myszą.
+- Lupa: powiększanie zaznaczonego prostokąta.
+- Suwaki: marginesy wykresu. Zwykle niepotrzebne.
+- Dyskietka: zapis obrazu, jak w menu Plik.
+
+Gdy włączony jest krzyżyk lub lupa, kliknięcie charakterystyki nie ustawia kierunku. Wyłącz je
+ponownym kliknięciem. Po każdym odświeżeniu wykresu powiększenie z paska znika.
+
+
+# Zapisywanie wyników
+
+## Karta budowy PDF
+Menu Plik, „Karta budowy PDF…”. Dotyczy anteny zaznaczonej na liście i wymaga aktualnych obliczeń. Karta zawiera ostrzeżenia,
+wyniki, szkic w skali, tabelę elementów, sumę długości rur i drutów, listę rur do cięcia z zakładkami (dla sekcji rur), dopasowanie z danymi cewki, charakterystyki, krzywą SWR
+i współrzędne przewodów. Dopasowanie jest takie, jakie zaznaczono w oknie „Dopasowanie…”. Bez wyboru program bierze
+najprostszy układ z SWR do 1,5. Krzywa SWR pojawi się, gdy wcześniej naciśniesz „Policz SWR”.
+Elementy oznaczone literami na szkicu odpowiadają tabeli. Tabela współrzędnych mieści najwyżej 120 przewodów.
+
+## PNG
+Obraz otwartej karty z podpisanymi warunkami. Ramka przy kursorze nie jest zapisywana.
+
+## CSV
+Charakterystyki widocznych, policzonych anten w wybranych przekrojach. Kolumny rozdziela średnik,
+a ułamki przecinek, więc polski Excel otwiera plik od razu. Przy każdym wierszu są zysk w dBi i dBd,
+wybrane pole i komplet warunków obliczeń.
+
+Z kart „SWR” i „Wykres Smitha” zapisywane są wszystkie punkty krzywych, obliczonych i zmierzonych: SWR,
+Return Loss, Rs, Xs, Rp, Xp, Ls, Cs, współczynnik odbicia i warunki obliczeń. Kolumna „rodzaj” odróżnia
+model od pomiaru.
+
+Wszystkie trzy rodzaje plików zawierają wysokość czubka, zasilania i najniższego punktu. Ostatnie trzy kolumny to
+„niekompletny” (tak/nie), wersja programu i suma SHA-256 pliku anteny, po której poznasz, z jakiej wersji pliku jest wynik.
+
+Z karty „Prądy” zapisywane są wszystkie segmenty widocznych anten: położenie, prąd w amperach, napięcie
+w woltach, fazy, moc i warunki obliczeń.
+
+## NEC
+Zaznaczona antena jako zwykły plik NEC2, z ustawioną częstotliwością, ziemią i wysokością. Program
+wypisze uproszczenia:
+- cewki i kondensatory są zapisane jako stała impedancja dla jednej częstotliwości
+- linie i sieci nie są zapisywane
+- ziemia „jak MMANA” zamienia się na Sommerfelda
+- średnice rur są prawdziwe, bez korekcji skoków
+
+Pliku źródłowego program nigdy nie nadpisuje.
+
+
+# Czy wynikowi można ufać
+
+## Test średniego zysku (AGT)
+Porównuje moc wypromieniowaną z mocą zasilania. Idealnie wynosi 1. Od 0,95 do 1,05 jest dobrze. Poza 0,9–1,1
+program dodaje ostrzeżenie, a impedancja może być niedokładna. Poniżej 0,5 i powyżej 2 model jest
+niewiarygodny i zysk nie jest poprawiany.
+
+AGT jest liczony osobno, bez strat w drutach i obciążeniach: w wolnej przestrzeni albo nad idealną ziemią,
+także wtedy, gdy antena stoi nad gruntem rzeczywistym. Program ocenia go jako dobry od 0,95 do 1,05.
+To test pomocniczy. Nie wykryje złych wymiarów, brakującego połączenia, źle umieszczonego źródła ani
+złego gruntu, a dobry wynik nie jest dowodem dokładności.
+
+## Test zbieżności
+Sprawdza, czy wynik zależy od podziału anteny na segmenty. Liczy antenę 3 lub 4 razy, coraz gęściej:
+- pliki .maa: obecna liczba segmentów na falę oraz 1,5, 2,2 i 3,3 razy większa,
+- pliki .nec i .ez, a także podział „jak MMANA”: obecny podział oraz 3 i 5 razy gęstszy.
+Przerywa, gdy segmenty byłyby krótsze niż 2 promienie drutu albo model za duży (3000 segmentów,
+2600 dla momwire). Duże modele liczą się kilka minut. Przycisk „Przerwij” zatrzymuje test.
+
+Dla każdej wielkości tabela podaje zmianę od obecnego podziału do najgęstszego, zmianę w ostatnim kroku i próg:
+
+    Wielkość             Próg
+    zysk maksymalny      0,1 dB
+    impedancja           5 % (|Z1 − Z2| / |Z2|, liczone zespolenie, z R i X)
+    SWR                  0,025 współczynnika odbicia, czyli tyle, ile daje 5 % impedancji przy dopasowaniu
+    rezonans             0,25 % częstotliwości; tylko gdy rezonans leży do 2 % od częstotliwości obliczeń
+
+Ocena wielkości:
+- stabilny: obie zmiany mieszczą się w progu.
+- ustala się: ostatnia zmiana jest mała, ale obecny podział jest za rzadki. Zagęść go.
+- niestabilny: wynik zmienia się nadal. Nie projektuj na nim dopasowania.
+
+Ocena całości:
+- ZBIEŻNY: wszystkie wielkości są stabilne, a test średniego zysku dobry.
+- CZĘŚCIOWO ZBIEŻNY: np. zysk jest stabilny, a impedancja nie. Tak bywa często.
+- NIEZBIEŻNY: zmieniają się i zysk, i impedancja. Nie używaj tego wyniku.
+- NIEOCENIONY: policzono za mało podziałów albo zagęszczenie było mniejsze niż dwukrotne.
+
+Progi są umowne i jednakowe dla wszystkich anten. Zbieżny wynik może być błędny, gdy model źle opisuje antenę.
+Przesunięcie rezonansu jest szacowane z nachylenia reaktancji, a nie z osobnego przemiatania.
+
+Najczęstszy powód niestabilnej impedancji w NEC2 to krótki segment ze źródłem przy węźle, w którym zbiega się wiele
+drutów, np. radiali. Karta „Dane i uwagi” wskazuje takie źródło. Policz wtedy antenę także silnikiem momwire.
+
+## Test silnika na antenach wzorcowych
+Sprawdza oba silniki na dipolu, krótkim dipolu, unipolu i antenie nad gruntem. Nie ocenia Twojej anteny.
+
+## Czego testy nie sprawdzą
+Żaden test nie powie, czy model wiernie opisuje prawdziwą antenę. Maszt, kabel, odciągi i otoczenie
+trzeba dodać do modelu. Ostatecznie decyduje pomiar.
+
+## Skąd różnice względem innych programów
+- MMANA-GAL używa innego silnika i innego podziału na segmenty. Zysk zwykle się zgadza, a impedancja
+  może się nieco różnić.
+- EZNEC i 4nec2 nie poprawiają zysku testem AGT.
+- 4nec2 nie koryguje sam skoków średnicy, a EZNEC tak.
+- Program źródłowy mógł mieć inny grunt lub wysokość.
+
+
+# Ostrzeżenia i błędy
+
+## Żółty pasek nad wykresem
+Wykres na otwartej karcie nie odpowiada obecnym ustawieniom. Naciśnij „Oblicz”. Policzone wcześniej
+krzywe SWR widocznych anten odświeżą się przy tym same. Na karcie SWR możesz też nacisnąć „Policz SWR”.
+
+## Trwają obliczenia
+Druga praca nie zacznie się przed końcem pierwszej. Poczekaj albo naciśnij „Przerwij”.
+
+## Silniki różnią się w impedancji
+Komunikat pod wykresem po obliczeniu „oba (porównanie)”, gdy różnica przekracza 5%. Zobacz część
+PORÓWNANIE SILNIKÓW na karcie „Dane i uwagi” i rozdział „Silnik obliczeń”.
+
+## Brak biblioteki momwire
+Program uruchomiono poza plikiem uruchom.bat albo instalacja się nie powiodła. Uruchom uruchom.bat z tego
+folderu, z dostępem do internetu. Silnik NEC2 działa także bez tej biblioteki.
+
+## Silnik NEC2 lub momwire zakończył się awaryjnie
+Dotyczy tylko wskazanej anteny. Pozostałe program policzy ponownie, każdą osobno.
+
+## Nieskorygowany skok średnicy
+Stykają się rury o różnych średnicach, a korekcja nie pasuje do tego układu. Porównaj wynik z MMANA
+albo z wariantem o jednakowej średnicy. Najprościej wybierz silnik momwire.
+
+## Segmenty krótsze od promienia drutu
+Podział jest za gęsty dla tak grubego drutu. Dla .maa zmniejsz „Segmentów na falę”.
+
+## Segmenty dłuższe niż 1/10 fali
+Podział jest za rzadki. Dla .maa zwiększ „Segmentów na falę”, dla .nec i .ez popraw plik.
+
+## Drut dotyka ziemi
+NEC2 nie zna uziomu w prawdziwym gruncie. Wyniki „Sommerfeld” i „jak MMANA” mogą się wyraźnie różnić.
+Przy „Sommerfeld” impedancja NEC2 zależy tu od podziału na segmenty: ten sam maszt miał 79, 146 albo 276 Ω.
+Silnik momwire daje stały wynik, ale nie sprawdzono go pomiarem, a opór prawdziwego uziomu trzeba doliczyć.
+
+## Drut leży tylko … mm nad gruntem
+Poniżej 0,001 długości fali nad gruntem wyniki są niepewne.
+
+## Drut leży na powierzchni ziemi
+Wybrano ziemię, a antena ma wysokość 0 m (np. z pliku z kreatora 0.4.7) i poziomy drut, np. radial, leży dokładnie na gruncie. Tego nie policzy żaden
+silnik. W polu „Wysokość” wybierz „punkt zasilania na [m]” i wpisz prawdziwą wysokość, np. 10, albo wybierz ziemię
+„wolna przestrzeń”. Nie wpisuj 1 mm tylko po to, żeby błąd zniknął: program coś policzy, ale impedancja będzie
+niewiarygodna. Pionowy drut może dotykać ziemi końcem.
+
+## Silnik NEC2: odrzucił geometrię
+Najczęściej segmenty są krótsze od promienia albo druty leżą zbyt blisko siebie. Dla .maa wpisz np. 60
+segmentów na falę.
+
+## Ujemna moc zasilania
+Model jest prawdopodobnie błędny: zbyt grube lub zbyt krótkie segmenty.
+
+## Model nie ma źródła zasilania
+Dodaj źródło w programie, z którego pochodzi plik.
+
+## Karta lub obciążenie „pominięte”
+Program nie umie policzyć tej części pliku. Jeśli zmienia ona wynik (np. pułapka LD 6, izolacja LD 7, obciążenie
+typu S, drugi ośrodek gruntu, uproszczona siatka radiali), zobacz „Model niekompletny”.
+
+## Model niekompletny
+Przed obliczeniem program wypisuje pominięte części pliku i pyta, czy mimo to liczyć.
+- Nie: antena nie jest liczona. Pozostałe anteny liczą się normalnie.
+- Tak: wynik ma stałe oznaczenie: „[niepełny]” przy nazwie, napis WYNIK NIEKOMPLETNY na wykresach i w PNG, kolumnę
+  „niekompletny” w CSV i ostrzeżenie w karcie budowy PDF. O tę samą antenę program pyta raz, do jej usunięcia z listy.
+Taki wynik może wyraźnie różnić się od prawdziwego, np. antena z pułapkami bez pułapek to zupełnie inna antena.
+
+## Policz oboma silnikami i porównaj
+Przycisk pojawia się pod komunikatem, gdy wynik jednego silnika może być niepewny: przy skoku średnicy rur, źródle
+przy węźle wielu drutów, bardzo krótkich segmentach, drucie dotykającym ziemi albo teście średniego zysku poza 0,95–1,05.
+Naciśnięcie ustawia „Silnik obliczeń” na „oba (porównanie)” i liczy anteny. Program nie przełącza silnika sam. Powód
+jest na karcie „Dane i uwagi”. To samo polecenie jest w menu Dokładność.
+
+## „Plik jest uszkodzony” i „Model ma ponad 100000 segmentów”
+W pliku jest liczba, której program nie rozumie, brakuje jego części albo liczba segmentów jest nierealna, np. przez
+pomyłkę w pliku. Otwórz plik w programie, z którego pochodzi, i zapisz go ponownie. Jeśli tam działa, zgłoś błąd.
+
+## Zapis „#.4” jest niejasny
+W plikach 4nec2 znak # oznacza numer grubości drutu AWG, np. #12, czyli liczbę całkowitą. Innego znaczenia dokumentacja
+4nec2 nie podaje, więc program nie zgaduje. Wpisz w pliku wartość w metrach.
+
+## „dozwolony zakres” i „wpisz liczbę”
+W polu jest zła wartość. Ułamki możesz pisać z przecinkiem albo z kropką.
+
+
+## Radiale mają różne promienie
+
+Z jednego punktu wychodzą co najmniej trzy radiale o tej samej długości i nachyleniu, ale o różnej grubości. Prąd dzieli się
+wtedy nierówno, a antena może promieniować w jedną stronę lepiej niż w drugą. Zwykle to pomyłka w pliku: w MMANA kolumna R to
+promień, a nie średnica. Popraw plik albo ustaw jednakowy promień w oknie „Wymiary i strojenie”. Jeśli
+radiale naprawdę są różne, ostrzeżenie możesz pominąć.
+
+## Reaktancja nie przechodzi przez zero
+
+Strojenie nie znalazło rezonansu w podanym zakresie. Poszerz zakres, zmień inny element albo wybierz cel „najmniejszy SWR”.
+
+
+# Odczyt plików
+
+## MMANA-GAL (.maa)
+Program czyta druty, rury stopniowane, źródła, cewki, kondensatory, obwody LC, materiał i wysokość.
+Obciążeń typu S nie obsługuje i ostrzega. Dla stali uwzględnia oporność, ale nie własności magnetyczne,
+więc straty są zaniżone. Wyników .mab nie otwiera: w MMANA zapisz antenę jako .maa.
+
+## NEC i 4nec2 (.nec, .inp)
+- geometria: GW, GC, GA, GH, GM, GS, GX, GR, GE
+- elektryczne: EX, LD 0–5, TL, NT, GN, GD, EK, FR
+- symbole SY, działania, funkcje, średnice AWG (#12) i położenie w procentach
+
+Gdy plik zawiera kilka częstotliwości, liczona jest pierwsza, a inną wybierzesz z listy pola „Częstotliwość [MHz]”. Pułapki LD 6 i izolacja LD 7 z 4nec2 są
+pomijane z ostrzeżeniem. Płatów SP i SM program nie obsługuje, a zapisu NEC-4 i NEC-5 nie zna.
+
+## EZNEC (.ez)
+Program czyta druty, źródła, obciążenia, linie, transformatory, sieci L i Y, ziemię i straty. Izolacja
+drutów, drugi ośrodek gruntu i uproszczona siatka radiali są pomijane z ostrzeżeniem. Układ pliku
+odczytano z nieoficjalnego opisu, więc ważne modele porównaj z EZNEC.
+
+
+# Czego program nie umie
+
+- rysować dowolnej anteny od zera (typowe robi kreator), dodawać drutów ani stroić kilku wymiarów naraz
+- liczyć drutów pod ziemią
+- uwzględniać izolacji drutów i pułapek LD 6 (pyta o zgodę i oznacza wynik jako niekompletny)
+- poprawnie liczyć bardzo bliskich, grubych drutów, np. części anten J-pole. Ostrzega wtedy test AGT
+- korygować skoków średnicy w elementach zagiętych, niesymetrycznych, z cewką poza środkiem albo
+  połączonych z kilkoma drutami
+- liczyć strat we wtykach ani prądu na zewnątrz ekranu kabla
+- przewidywać zasięgu łączności
+
+
+# Pliki pomiarowe
+
+Program czyta format Touchstone: .s1p oraz S11 z .s2p. Rozumie parametry S, Z i Y, zapis RI, MA i DB,
+jednostki Hz, kHz, MHz i GHz oraz dowolną impedancję odniesienia. SWR przelicza na wartość z pola „SWR
+względem [Ω]”. Ostrzega, gdy |S11| jest większe od 1, bo zwykle oznacza to złą kalibrację.
+
+
+# Testy w folderze „testy”
+
+Nie są potrzebne do zwykłej pracy. Najpierw raz uruchom program plikiem uruchom.bat.
+- testuj.bat: testy regresji, ok. 7–10 minut.
+- porownaj_przyklady.bat: porównuje wyniki i wykresy z silnikiem 4nec2. Potem otwiera przeglądarkę
+  porównań: Spacja to odtwarzanie i pauza, strzałki to poprzedni i następny wykres.
+- pokaz_porownanie.bat: otwiera przeglądarkę bez ponownego testu.
+- testuj_4nec2.bat: porównuje program z silnikiem 4nec2 na jego bibliotece modeli.
+- porownaj_prady.py: porównuje prądy i ładunki z silnikiem 4nec2 i sprawdza napięcia prawem indukcji.
+- porownaj_z_eznec.py: porównuje 32 modele z biblioteki EZNEC z wynikami EZNEC.
+
+
+# Słowniczek
+
+- Azymut: kierunek w poziomie, liczony od osi X modelu.
+- AGT: test średniego zysku, miara wiarygodności modelu.
+- Charakterystyka: zysk anteny w zależności od kierunku.
+- dBi, dBd: jednostki zysku. dBd = dBi − 2,15.
+- Impedancja Z = Rs + jXs: opór anteny dla prądu wielkiej częstotliwości w punkcie zasilania.
+- Obciążenie: cewka, kondensator lub opornik włączony w drut.
+- Napięcie na drucie: potencjał powierzchni drutu względem otoczenia.
+- Polaryzacja: kierunek pola elektrycznego, pionowy lub poziomy.
+- Punkt zasilania: miejsce, w którym do anteny podłącza się kabel.
+- Promiennik: przewód, do którego podłączono zasilanie.
+- Rezonans: częstotliwość, przy której Xs = 0.
+- Return Loss: o ile decybeli fala odbita jest słabsza od padającej.
+- Wartość skuteczna i szczytowa: szczytowa jest 1,41 raza większa.
+- Niepewność: zakres, w którym wynik zmienia się przy innym podziale na segmenty.
+- S11: współczynnik odbicia zmierzony na wejściu anteny.
+- Segment: krótki odcinek drutu, na którym silnik liczy prąd.
+- SWR: współczynnik fali stojącej, miara dopasowania.
+- Rp, Xp: rezystancja i reaktancja równoległego układu zastępczego.
+- Ls, Cs: indukcyjność lub pojemność szeregowa odpowiadająca Xs.
+- Wykres Smitha: wykres impedancji w kole, ze środkiem w Z0.
+- Z0: opór odniesienia dla SWR, zwykle 50 Ω.
+- λ (lambda): długość fali. W metrach to około 300 podzielone przez częstotliwość w MHz.

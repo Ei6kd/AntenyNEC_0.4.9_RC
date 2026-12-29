@@ -1,0 +1,35 @@
+CM Dwie GP 5/8 obok siebie, odstep 1 lambda, zasilane w fazie, 27.2 MHz
+CM Os X = linia laczaca anteny. Azymut 0/180 = wzdluz tej linii, 90/270 = w poprzek.
+CM Kazda antena: promiennik 7.0 m (rura 30 mm), 16 radiali po 2.75 m, cewka w podstawie.
+CM Zasilanie: od kazdej anteny kabel 75 om o dlugosci elektrycznej 3/4 fali do wspolnego trojnika 50 om.
+CM Kabel z VF 0.82: 6.78 m fizycznie. Linie w modelu sa bezstratne, w praktyce dojdzie ok. 0.2 dB.
+CM Faza: dluzsza linia L2 opoznia antene po stronie X dodatniej. LAM/4 wiecej = 90 stopni.
+CM Zmieniajac GN -1 na GN 2 0 0 0 13 0.005 dostaniesz rzeczywista ziemie; ZB = wysokosc podstawy.
+CE
+SY FMHZ=27.2
+SY LAM=299.792458/FMHZ	' dlugosc fali, 11.02 m
+SY D=LAM	' odstep anten
+SY H=7.0	' dlugosc promiennika
+SY RAD=2.75	' dlugosc radiala
+SY ZB=11.0	' wysokosc podstawy, czubek na 18 m
+SY CEW=1.05e-6	' cewka w podstawie [H]
+SY RCEW=6.283185*FMHZ*1e6*CEW/200	' opornosc strat cewki dla Q = 200
+SY L1=0.75*LAM	' dlugosc elektryczna linii do anteny 1 [m]
+SY L2=0.75*LAM	' dlugosc elektryczna linii do anteny 2 [m]
+GW 1 57 0 0 0 0 0 H 0.015	' promiennik
+GW 2 22 0 0 0 RAD 0 0 0.005	' pierwszy radial
+GM 0 15 0 0 22.5 0 0 0 2	' pozostale 15 radiali
+GM 0 0 0 0 0 -D/2 0 ZB 0	' antena 1 na miejsce
+GM 10 1 0 0 0 D 0 0 0	' antena 2: numery 11 i 12
+GW 20 1 -0.025 0 ZB 0.025 0 ZB 0.001	' trojnik: pomocniczy drucik 5 cm
+GE 0
+GN -1
+LD 5 0 0 0 3.5e7	' aluminium
+LD 0 1 1 1 RCEW CEW 0
+LD 0 11 1 1 RCEW CEW 0
+TL 20 1 1 1 75 L1 0 0 0 0
+TL 20 1 11 1 75 L2 0 0 0 0
+EX 0 20 1 0 1 0
+FR 0 1 0 0 FMHZ 0
+RP 0 181 73 1000 0 0 1 5
+EN

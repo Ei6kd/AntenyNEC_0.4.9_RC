@@ -1,0 +1,136 @@
+﻿AntenyNEC - LICENCJE INNYCH AUTORÓW
+
+A. BIBLIOTEKI
+   Nie ma ich w folderze programu. Po zgodzie użytkownika są pobierane z pypi.org na jego komputer.
+   Każda ma swoją licencję w folderze %LOCALAPPDATA%\AntenyNEC\venv_0.4.4\Lib\site-packages.
+   Jeśli zrobisz wersję z bibliotekami w środku (np. plik .exe), dołącz pełne teksty wszystkich tych licencji
+   i kod źródłowy PyNEC / nec2++.
+
+   PyNEC / nec2++     Timothy C.A. Molteno           GPL-3.0-only (nec2++: GPL-2.0 lub nowsza)
+                      https://github.com/tmolteno/python-necpp
+   momwire            Steven Burns                   MIT
+                      https://github.com/stevenmburns/momwire
+   NumPy              NumPy Developers               BSD-3-Clause i inne swobodne
+   SciPy              SciPy Developers               BSD-3-Clause i inne swobodne
+   Matplotlib         Matplotlib Development Team    licencja Matplotlib (typu PSF/BSD)
+   Pillow             MIT-CMU
+   contourpy, cycler, kiwisolver, python-dateutil, threadpoolctl   BSD
+   fonttools, pyparsing   MIT
+   packaging          Apache-2.0 lub BSD-2-Clause
+   tzdata             Apache-2.0
+   Python i Tcl/Tk: licencje PSF i Tcl/Tk. Gdy ich brakuje, po zgodzie użytkownika są pobierane z python.org.
+
+B. PLIK W FOLDERZE PROGRAMU
+   przyklady\11m_Gain_Master_EZNEC.ez   https://github.com/lonney9/Antenna-Models   MIT, tekst niżej
+
+C. ŹRÓDŁA WIEDZY O UKŁADZIE PLIKÓW .ez
+   Kod odczytu w czytniki.py napisano od nowa, na podstawie informacji z projektów:
+   Ez2Nec         https://github.com/HanleyStrappman/Ez2Nec      Apache-2.0
+                  https://www.apache.org/licenses/LICENSE-2.0
+   antennaknobs   https://github.com/stevenmburns/antennaknobs   MIT, tekst niżej
+
+
+====================================================================================================
+Antenna-Models (11m_Gain_Master_EZNEC.ez)
+====================================================================================================
+MIT License
+
+Copyright (c) 2024 Lonney
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+====================================================================================================
+antennaknobs
+====================================================================================================
+MIT License
+
+Copyright (c) 2024 Steven Burns
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+====================================================================================================
+momwire
+====================================================================================================
+MIT License
+
+Copyright (c) 2026 Steven Burns
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+====================================================================================================
+SimNEC (dane kabli w pliku kable_simnec.py)
+====================================================================================================
+MIT License
+Współczynniki opracowali Dan Maguire (AC6LA) i John Oppenheimer (KN5L). Pochodzą z SimNEC 5.6a1.
+
+Copyright 2008-2026 Edward Harriman (AE6TY)
+           2026 Steve Bburns (KK7KNB)
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE  SOFTWARE.

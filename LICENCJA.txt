@@ -1,0 +1,56 @@
+﻿AntenyNEC - WARUNKI LICENCJI
+
+Copyright (C) 2026 Robert Goryl EI6KD
+
+
+1. WŁASNOŚĆ
+   Prawa autorskie do programu AntenyNEC, w zakresie, w jakim przysługują autorowi, pozostają jego własnością.
+   Licencja pozwala korzystać z programu, ale nie przenosi tych praw na nikogo.
+   Biblioteki i pliki innych autorów należą do nich. Ich spis jest w pliku LICENCJE_INNYCH.txt.
+
+2. LICENCJA
+   Program jest wolnym oprogramowaniem. Możesz go używać, rozpowszechniać i zmieniać na warunkach Powszechnej
+   Licencji Publicznej GNU (GNU GPL) w wersji 3, opublikowanej przez Free Software Foundation.
+   Pełny, wiążący tekst jest w pliku LICENSE.txt oraz na stronie https://www.gnu.org/licenses/gpl-3.0.html
+   Punkty 3-5 objaśniają tę licencję i nie dodają do niej ograniczeń. W razie różnic decyduje LICENSE.txt.
+
+3. UŻYWANIE
+   Każdy może używać programu za darmo, w dowolnym celu: prywatnie, w klubie, w szkole i w firmie.
+   Nie trzeba się rejestrować ani pytać o zgodę.
+
+4. WYNIKI
+   Licencja programu nie obejmuje wyników Twojej pracy: wykresów, tabel, plików CSV i .nec, zrzutów wykresów i opisów.
+   Możesz je publikować, sprzedawać i wykorzystywać bez pytania o zgodę i bez opłat.
+   Autor nie zgłasza do nich żadnych praw. Jeśli wczytujesz cudzy model anteny, sprawdź warunki jego autora.
+   Prośba, nie obowiązek: podaj przy wynikach nazwę programu, wersję, silnik obliczeń i rodzaj ziemi.
+
+5. PRZEKAZYWANIE PROGRAMU INNYM
+   Możesz dać program każdemu. Zachowaj wtedy informacje o autorach, dołącz pliki LICENCJA.txt, LICENSE.txt
+   i LICENCJE_INNYCH.txt oraz kod źródłowy (w tym programie są nim pliki .py).
+   Zmienioną wersję przekazuj także na GNU GPL w wersji 3, z informacją, że ją zmieniono i kiedy.
+
+6. BRAK GWARANCJI
+   Program jest rozpowszechniany z nadzieją, że będzie użyteczny, ale BEZ JAKIEJKOLWIEK GWARANCJI, w tym bez
+   domyślnej gwarancji przydatności handlowej lub przydatności do określonego celu. Zobacz punkty 15-17 w LICENSE.txt.
+   Wyniki opisują model anteny, a nie prawdziwą antenę. Przed budową, zwłaszcza przy dużej mocy lub na maszcie,
+   sprawdź je pomiarem i zachowaj zasady bezpieczeństwa.
+
+7. WERSJE TESTOWE
+   Wersja testowa (RC) liczy anteny tylko do daty podanej w oknie programu, żeby testerzy używali aktualnego wydania.
+   To ustawienie techniczne w pliku waznosc.py, a nie dodatkowe ograniczenie licencji: punkt 2 obowiązuje w całości.
+   Wersja oficjalna będzie darmowa i bez daty końca.
+
+8. NAZWY INNYCH PROGRAMÓW
+   MMANA-GAL, 4nec2, EZNEC i Gain Master to nazwy należące do ich właścicieli. Użyto ich tylko po to, by wskazać
+   obsługiwane pliki, porównywane programy i modelowaną antenę. AntenyNEC nie jest z nimi powiązany ani przez nich
+   zatwierdzony.
+
+
+--------------------------------------------------------------------------------------------------------------
+SUMMARY IN ENGLISH
+
+AntenyNEC is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License, version 3, as published by the Free Software Foundation. The author retains the copyright.
+It is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See LICENSE.txt for the full text, which prevails over this file.
+Results you produce with the program (charts, tables, exported files) are yours to publish and use freely.
